@@ -1,5 +1,9 @@
 {
   "name": "ai-evals-blog",
   "compatibility_date": "2026-11-01",
-  "assets": { "directory": "./" }
+  "assets": { "directory": "./" },
+  "routes": [
+    { "pattern": "ai-evals-blog.com", "custom_domain": true },
+    { "pattern": "www.ai-evals-blog.com", "custom_domain": true }
+  ]
 }
