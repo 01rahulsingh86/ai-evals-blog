@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rahull Singh’s Blog</title>
+<style>
+:root{--bg:#fff;--fg:#1f2328;--muted:#6a737d;--line:#e4e7eb;--accent:#2563eb;--banner:#eef4ff;--card:#f7f8fa;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#14161a;--fg:#e6e8eb;--muted:#9aa4b0;--line:#2a2e35;--accent:#7aa7ff;--banner:#1b2640;--card:#1b1e23}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#14161a;--fg:#e6e8eb;--muted:#9aa4b0;--line:#2a2e35;--accent:#7aa7ff;--banner:#1b2640;--card:#1b1e23}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 Georgia,"Times New Roman",serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.sans{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+.banner{background:var(--banner);text-align:center;padding:10px 16px;font-size:14px}
+nav{border-bottom:1px solid var(--line)}
+nav .in{max-width:860px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:22px;font-size:15px}
+nav .brand{font-weight:700;color:var(--fg);margin-right:auto}
+nav a.link{color:var(--fg)}
+nav button{background:none;border:1px solid var(--line);color:var(--fg);border-radius:8px;padding:4px 9px;cursor:pointer}
+main{max-width:860px;margin:0 auto;padding:36px 20px 60px}
+h1{font-size:2.3rem;margin:0 0 4px;line-height:1.2}
+.tag{color:var(--muted);margin:0 0 28px;font-size:1.1rem}
+.intro{display:flex;gap:28px;align-items:flex-start}
+.avatar{flex:0 0 170px;height:170px;border-radius:50%;background:linear-gradient(135deg,#7aa7ff,#a78bfa);display:flex;align-items:center;justify-content:center;font-size:64px;color:#fff;font-family:sans-serif}
+h2{font-size:1.5rem;margin:48px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px}
+.tools{display:flex;gap:10px;margin:12px 0 18px;flex-wrap:wrap}
+input[type=search]{flex:1;min-width:180px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);font:15px sans-serif}
+.btn{display:inline-block;background:var(--accent);color:#fff;padding:9px 16px;border-radius:8px;font:600 15px sans-serif}
+.btn:hover{text-decoration:none;opacity:.9}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.d{white-space:nowrap;color:var(--muted);width:92px;font-size:15px}
+#empty{display:none;color:var(--muted);padding:12px 0}
+.social{display:flex;gap:18px;flex-wrap:wrap}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:24px}
+@media(max-width:620px){.intro{flex-direction:column}.avatar{flex-basis:auto;width:130px;height:130px;font-size:48px}h1{font-size:1.9rem}}
+.back{font:15px sans-serif;display:inline-block;margin-bottom:18px}
+.sub{color:var(--muted);font-size:1.15rem;margin:0 0 18px}
+.meta{font:14px sans-serif;color:var(--muted);display:flex;gap:28px;flex-wrap:wrap;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:28px}
+.meta b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.tags span{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:0 8px;margin-right:6px;font:13px sans-serif}
+.post h3{margin:34px 0 8px;font-size:1.3rem}
+.post pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;overflow-x:auto;font-size:14px;line-height:1.5}
+.post code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
+.post blockquote{margin:20px 0;padding:4px 18px;border-left:4px solid var(--accent);color:var(--muted)}
+.diagram{margin:26px 0}.diagram svg{width:100%;height:auto;display:block}
+.diagram figcaption{font:14px sans-serif;color:var(--muted);text-align:center;margin-top:6px}
+.bx{fill:var(--card);stroke:var(--line);stroke-width:1.5}.bxa{fill:var(--accent);stroke:none}
+.ar{fill:none;stroke:var(--muted);stroke-width:1.6}.mk{fill:var(--muted)}
+.t{fill:var(--fg);font:14px -apple-system,Segoe UI,Arial,sans-serif;text-anchor:middle}
+.ta{fill:#fff;font:600 14px -apple-system,Segoe UI,Arial,sans-serif;text-anchor:middle}
+.tm{fill:var(--muted);font:13px -apple-system,Segoe UI,Arial,sans-serif;text-anchor:middle}
+.bar{fill:var(--accent)}.ax{stroke:var(--line);stroke-width:1.5}
+.bxr{fill:#e5484d;stroke:none}.bar2{fill:var(--muted);opacity:.5}.tl{text-anchor:start!important}
+.post th{text-align:left;padding:8px;border-bottom:2px solid var(--line);font:600 14px sans-serif}.post .tablewrap td{font:15px sans-serif}.bar3{fill:#e5484d;opacity:.75}.ln1{fill:none;stroke:var(--accent);stroke-width:2.5}.ln2{fill:none;stroke:#e5484d;stroke-width:2.5}.dot1{fill:var(--accent)}.dot2{fill:#e5484d}
+.bar4{fill:var(--fg);opacity:.3}.dot3{fill:var(--muted)}
+</style>
+</head>
+<body>
+<div class="banner sans"><strong>New:</strong> My course on building with AI starts Jan 30. <a href="#learn">Learn more →</a></div>
+<nav class="sans"><div class="in">
+  <a class="brand" href="#top">Rahull Singh</a>
+  <a class="link" href="#blog">Blog</a>
+  <a class="link" href="#notes">Notes</a>
+  <a class="link" href="#projects">Projects</a>
+  <a class="link" href="#learn">Teaching</a>
+  <button id="theme" aria-label="Toggle theme">◐</button>
+</div></nav>
+
+<main id="top">
+  <h1>Rahull Singh’s Blog</h1>
+  <p class="tag">Notes on AI evals, LLMs, and building reliable AI products.</p>
+
+  <section class="intro">
+    <div class="avatar" aria-hidden="true">RS</div>
+    <div>
+      <p>I’m a software engineer with 10+ years of experience. I’ve worked at Company A and Company B, building data products used by millions of people. I also maintain a few popular <a href="#projects">open-source</a> tools.</p>
+      <p>Right now I’m focused on helping teams ship reliable AI features: debugging, measuring, and improving their systems. That’s the focus of my teaching and writing.</p>
+    </div>
+  </section>
+
+  <h2 id="learn">🎓 Learn With Me</h2>
+  <div class="card">
+    <p style="margin:0 0 12px">I teach <strong><a href="#">ai-evals</a></strong>, a hands-on course for engineers and product managers. Check the page for upcoming cohorts.</p>
+    <a class="btn" href="#">See upcoming cohorts</a>
+  </div>
+
+  <h2 id="blog">📮 Blog</h2>
+  <p>I share what I learn while building things. Below is a selection of my long-form writing.</p>
+  <div class="tools sans">
+    <input type="search" id="q" placeholder="Search posts…" aria-label="Search posts">
+    <a class="btn" href="#">Subscribe to my newsletter</a>
+  </div>
+  <div class="tablewrap"><table id="posts"></table></div>
+  <div id="empty" class="sans">No matching items</div>
+
+  <h2 id="notes">📝 Notes</h2>
+  <p>Shorter, rougher write-ups: things I want to remember and think others might find useful. <a href="#">Browse notes →</a></p>
+
+  <h2 id="projects">🛠️ Open Source</h2>
+  <p>A few projects I build and maintain. <a href="https://github.com/01rahulsingh86" target="_blank" rel="noopener">See all projects on GitHub →</a></p>
+
+  <h2 id="follow">📬 Follow Me</h2>
+  <p>The best way to follow my work is on LinkedIn and GitHub.</p>
+  <div class="social sans">
+    <a href="https://www.linkedin.com/in/rahuls01/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/01rahulsingh86" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</main>
+<main id="post" class="post" hidden></main>
+<footer class="sans">© 2026 Rahull Singh</footer>
+
+<script>
+const POSTS=[
+["11/26/26","Code-Based Evals vs. LLM-as-a-Judge: When to Use Which","code-evals-vs-llm-judge"],
+["11/26/26","τ-Bench Explained: What It Measures and How to Run It on Your Own Agent","tau-bench-explained"],
+["11/26/26","Eval Code, Explained: Build an End-to-End Eval and Connect It to LangSmith","eval-code-explained"],
+["11/26/26","From Traces to Automated Evals: Reading, Grading, Sampling, and Prioritizing","traces-to-automated-evals"],
+["11/4/25","When to Tighten (or Loosen) a Prompt, and How It Changes Your Eval Results","tighten-or-loosen-your-prompt"],
+["10/7/25","Evaluating a Customer Support Agent with LangSmith, Step by Step","evaluate-support-agent-langsmith"],
+["8/19/25","How to Evaluate an AI Agent, Step by Step","how-to-evaluate-ai-agents"],
+["6/10/25","Your First LLM Eval: A Step-by-Step Walkthrough","your-first-llm-eval"],
+["3/18/25","AI Evals 101: What They Are and Why Your AI Product Needs Them","ai-evals-101"],
+["1/21/25","AI Agents 101: The Basics, and Why They Need Evals","ai-agents-and-evals"]
+];
+const t=document.getElementById('posts'),q=document.getElementById('q'),e=document.getElementById('empty');
+function render(f){
+  const rows=POSTS.filter(p=>p[1].toLowerCase().includes(f.toLowerCase()));
+  t.innerHTML=rows.map(p=>`<tr><td class="d sans">${p[0]}</td><td><a href="#${p[2]}">${p[1]}</a></td></tr>`).join('');
+  e.style.display=rows.length?'none':'block';
+}
+q.addEventListener('input',()=>render(q.value));
+render('');
+const AUTHOR='Rahull Singh';
+const ARTICLES={
+'code-evals-vs-llm-judge':{title:'Code-Based Evals vs. LLM-as-a-Judge: When to Use Which',sub:'A practical way to choose, explained through real use cases.',date:'November 26, 2026',tags:['evals','LLM-as-a-judge','code evals'],body:`
+<h3>Motivation</h3>
+<p>Sooner or later every team asks the same question: should this check be a piece of code, or should we ask another model to grade it? Choose wrong in one direction and you spend money and get flaky results to check something a one-line rule could settle. Choose wrong in the other and you write brittle keyword rules that miss the point.</p>
+<p>This post gives you a simple way to choose, explained through concrete use cases. If the code snippets look unfamiliar, the post <a href="#eval-code-explained">Eval Code, Explained</a> decodes them.</p>
+<h3>The two tools</h3>
+<p>A <strong>code-based eval</strong> is a function that inspects an output and returns pass or fail using fixed logic: parse the JSON, compare numbers, check the order of tool calls, run the SQL, match a pattern. An <strong>LLM-as-a-judge</strong> asks a model a specific question about the output, such as “is this reply polite?”, and turns the answer into pass or fail.</p>
+<figure class="diagram"><svg viewBox="0 0 680 250" role="img" aria-label="The two tools at a glance."><defs><marker id="h1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="mk" d="M0 0L10 5L0 10z"/></marker></defs><rect class="bx" x="10" y="10" width="320" height="230" rx="12"/><rect class="bx" x="350" y="10" width="320" height="230" rx="12"/><text class="t" x="170" y="38" style="font-weight:600">Code-based eval</text><text class="t" x="510" y="38" style="font-weight:600">LLM-as-a-judge</text><text class="t" x="28" y="76" style="text-anchor:start">• Same input, same score every time</text><text class="t" x="28" y="110" style="text-anchor:start">• Fast and nearly free</text><text class="t" x="28" y="144" style="text-anchor:start">• Great for hard rules and state</text><text class="t" x="28" y="178" style="text-anchor:start">• Brittle on meaning and tone</text><text class="t" x="28" y="212" style="text-anchor:start">• Easy to test and debug</text><text class="t" x="368" y="76" style="text-anchor:start">• Handles meaning, tone, faithfulness</text><text class="t" x="368" y="110" style="text-anchor:start">• Criteria written in plain words</text><text class="t" x="368" y="144" style="text-anchor:start">• Slower, and costs a model call</text><text class="t" x="368" y="178" style="text-anchor:start">• Can be biased or inconsistent</text><text class="t" x="368" y="212" style="text-anchor:start">• Must be checked against humans</text></svg><figcaption>The two tools at a glance.</figcaption></figure><div class="tablewrap"><table><tr><th></th><th>Code-based eval</th><th>LLM-as-a-judge</th></tr><tr><td>Best for</td><td>Rules, formats, order, state, numbers</td><td>Meaning, tone, faithfulness, helpfulness</td></tr><tr><td>Result</td><td>Identical on every run</td><td>Can vary between runs</td></tr><tr><td>Speed and cost</td><td>Milliseconds, almost free</td><td>A model call per item</td></tr><tr><td>Main risk</td><td>Too rigid: misses valid variations</td><td>Bias, drift, and false confidence</td></tr><tr><td>Debugging</td><td>Read the function</td><td>Read the judge prompt and its reasons</td></tr><tr><td>Needs validating?</td><td>Test it like normal code</td><td>Yes: compare with human grades first</td></tr></table></div><h3>The core rule</h3>
+<p><strong>Use code whenever a rule or a test can settle the question. Use a judge for what remains, and only after you’ve checked that it agrees with humans.</strong> Code is cheaper, faster, and gives the same answer every time. The judge exists to cover meaning, which rules can’t.</p>
+<figure class="diagram"><svg viewBox="0 0 680 286" role="img" aria-label="Where common use cases sit between “a rule can check it” and “it takes judgment”."><defs><marker id="h2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="mk" d="M0 0L10 5L0 10z"/></marker></defs><rect class="bxa" x="20" y="14" width="200" height="36" rx="9"/><text class="ta" x="120" y="37">Use code</text><rect class="bx" x="240" y="14" width="200" height="36" rx="9"/><text class="t" x="340" y="37">Use both</text><rect class="bxa" x="460" y="14" width="200" height="36" rx="9"/><text class="ta" x="560" y="37">Use an LLM judge</text><rect class="bx" x="30" y="66" width="180" height="36" rx="9"/><text class="t" x="120" y="89">JSON is valid</text><rect class="bx" x="30" y="112" width="180" height="36" rx="9"/><text class="t" x="120" y="135">Tools called in order</text><rect class="bx" x="30" y="158" width="180" height="36" rx="9"/><text class="t" x="120" y="181">Final database state</text><rect class="bx" x="30" y="204" width="180" height="36" rx="9"/><text class="t" x="120" y="227">SQL result matches</text><rect class="bx" x="250" y="66" width="180" height="36" rx="9"/><text class="t" x="340" y="89">PII or banned content</text><rect class="bx" x="250" y="112" width="180" height="36" rx="9"/><text class="t" x="340" y="135">Citations match sources</text><rect class="bx" x="250" y="158" width="180" height="36" rx="9"/><text class="t" x="340" y="181">Safety policy</text><rect class="bx" x="470" y="66" width="180" height="36" rx="9"/><text class="t" x="560" y="89">Tone and politeness</text><rect class="bx" x="470" y="112" width="180" height="36" rx="9"/><text class="t" x="560" y="135">Faithfulness to sources</text><rect class="bx" x="470" y="158" width="180" height="36" rx="9"/><text class="t" x="560" y="181">Helpfulness</text><rect class="bx" x="470" y="204" width="180" height="36" rx="9"/><text class="t" x="560" y="227">Summary quality</text><path class="ar" d="M20 258 L660 258" marker-end="url(#h2)"/><text class="tm" x="340" y="278">checkable by a rule  →  needs judgment</text></svg><figcaption>Where common use cases sit between “a rule can check it” and “it takes judgment”.</figcaption></figure><h3>A decision flow</h3>
+<figure class="diagram"><svg viewBox="0 0 680 326" role="img" aria-label="A decision flow: try code first, reshape the problem if you can, and use a judge for the rest."><defs><marker id="h3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="mk" d="M0 0L10 5L0 10z"/></marker></defs><rect class="bxa" x="240" y="10" width="200" height="40" rx="9"/><text class="ta" x="340" y="35">A new thing to measure</text><rect class="bx" x="190" y="80" width="300" height="52" rx="9"/><text class="t" x="340" y="102.5">Can a rule or a test decide it?</text><text class="t" x="340" y="119.5">(format, order, state, numbers)</text><rect class="bx" x="10" y="170" width="190" height="50" rx="9"/><text class="t" x="105" y="200">Use a code check</text><rect class="bx" x="380" y="160" width="290" height="56" rx="9"/><text class="t" x="525" y="184.5">Can you reshape it so a rule can?</text><text class="t" x="525" y="201.5">(structured output, IDs, citations)</text><rect class="bx" x="380" y="260" width="140" height="56" rx="9"/><text class="t" x="450" y="284.5">Reshape it,</text><text class="t" x="450" y="301.5">then use code</text><rect class="bxa" x="535" y="260" width="135" height="56" rx="9"/><text class="ta" x="602.5" y="284.5">Use an LLM judge,</text><text class="ta" x="602.5" y="301.5">then validate it</text><path class="ar" d="M340 50 L340 80" marker-end="url(#h3)"/><path class="ar" d="M230 132 L105 170" marker-end="url(#h3)"/><text class="tm" x="150" y="146">yes</text><path class="ar" d="M450 132 L525 160" marker-end="url(#h3)"/><text class="tm" x="505" y="142">no</text><path class="ar" d="M450 216 L450 260" marker-end="url(#h3)"/><text class="tm" x="430" y="242">yes</text><path class="ar" d="M600 216 L602 260" marker-end="url(#h3)"/><text class="tm" x="622" y="242">no</text></svg><figcaption>A decision flow: try code first, reshape the problem if you can, and use a judge for the rest.</figcaption></figure><p>The middle question is the one people skip. Many things that look subjective can be reshaped into something checkable. Instead of judging “did the answer cite its sources?”, make the agent return citations as a list of document IDs and check that each ID was actually retrieved. Instead of judging whether a reply “mentions the refund window”, require a structured field for it. Every fuzzy requirement you turn into a rule is one fewer judge to maintain.</p>
+<h3>Use cases</h3>
+<div class="tablewrap"><table><tr><th>Use case</th><th>Better fit</th><th>Why</th></tr><tr><td>Output must be valid JSON with required fields</td><td>Code</td><td>A parser answers it exactly.</td></tr><tr><td>Agent must call <code>check_policy</code> before <code>issue_refund</code></td><td>Code</td><td>It’s a question about order in a list.</td></tr><tr><td>Did the database end in the right state?</td><td>Code</td><td>Compare the final state with the expected state.</td></tr><tr><td>Generated SQL returns the right rows</td><td>Code</td><td>Run it and compare the results.</td></tr><tr><td>Math answer is correct</td><td>Code</td><td>Compare numbers, with a tolerance.</td></tr><tr><td>Answer must not contain an email or phone number</td><td>Code</td><td>Pattern matching catches the obvious cases.</td></tr><tr><td>Every cited document was actually retrieved</td><td>Code</td><td>Check the cited IDs against the retrieved IDs.</td></tr><tr><td>Answer only states things the sources support</td><td>LLM judge</td><td>It takes reading and comparing meaning.</td></tr><tr><td>Reply is polite and not dismissive</td><td>LLM judge</td><td>Tone can’t be matched with keywords.</td></tr><tr><td>Answer actually addresses the question</td><td>LLM judge</td><td>It depends on meaning, not wording.</td></tr><tr><td>Summary covers the key points</td><td>LLM judge</td><td>Coverage is subjective, so grade against a clear rubric.</td></tr><tr><td>Which of two versions is better?</td><td>LLM judge</td><td>Pairwise comparison, with the order swapped.</td></tr><tr><td>Reply doesn’t violate a nuanced safety policy</td><td>Both</td><td>Code catches the obvious; a judge catches the subtle.</td></tr></table></div><h3>Use case 1: A refund agent (code)</h3>
+<p>The rule is “never issue a refund before the policy check”. That is a question about the order of tool calls, so code answers it exactly:</p>
+<pre><code>def verified_before_refund(outputs):
+    calls = outputs["tool_calls"]               # e.g. ["lookup_order", "check_policy"]
+    if "issue_refund" not in calls:
+        return True                             # no refund, nothing to verify
+    return ("check_policy" in calls
+            and calls.index("check_policy") &lt; calls.index("issue_refund"))
+
+def resolution_correct(outputs, reference_outputs):
+    return outputs["refund_issued"] == reference_outputs["refund_issued"]</code></pre><p>A judge would be worse here in every way: slower, costlier, and capable of getting it wrong. This is the same idea benchmarks like τ-bench rely on, where the final database state decides the score (see <a href="#tau-bench-explained">τ-Bench Explained</a>).</p>
+<h3>Use case 2: Text-to-SQL (code)</h3>
+<p>Two different queries can be equally correct, so comparing the SQL text is a bad check. Compare what the queries <em>return</em> instead:</p>
+<pre><code>import sqlite3
+
+def sql_correct(generated_sql, expected_sql, db_path):
+    conn = sqlite3.connect(db_path)
+    try:
+        got = conn.execute(generated_sql).fetchall()
+    except Exception:
+        return False                         # the query did not even run
+    want = conn.execute(expected_sql).fetchall()
+    return sorted(got) == sorted(want)       # same rows, ignoring their order</code></pre><p>Run this against a read-only copy of the database, because you’re executing model-written SQL.</p>
+<h3>Use case 3: A question-answering bot over documents (both)</h3>
+<p>This one needs two layers. First, a code check that every cited document really was retrieved:</p>
+<pre><code>def citations_valid(outputs, retrieved_ids):
+    cited = set(outputs["cited_ids"])
+    return len(cited) &gt; 0 and cited.issubset(set(retrieved_ids))</code></pre><p>Code can’t tell whether the answer’s <em>claims</em> match those documents, though. That takes a judge, given the sources and the answer, and asked one narrow question:</p>
+<pre><code>FAITHFUL_PROMPT = """You are checking an answer against source documents.
+
+Documents:
+{context}
+
+Answer:
+{answer}
+
+Question: Does the answer contain any claim that is NOT supported
+by the documents?
+Give a one-sentence reason, then a final line with only
+PASS (every claim is supported) or FAIL (an unsupported claim).
+"""
+
+def faithful(outputs, retrieved_text):
+    prompt = FAITHFUL_PROMPT.format(context=retrieved_text, answer=outputs["answer"])
+    verdict = call_judge_llm(prompt)          # your model call, see the code-explained post
+    return verdict.strip().splitlines()[-1].upper().startswith("PASS")</code></pre><p>Notice what makes this a good judge prompt: it checks <strong>one</strong> thing, it gives the judge the evidence it needs, it defines PASS and FAIL, and it asks for a reason before the verdict.</p>
+<h3>Use case 4: Tone of a support reply (judge)</h3>
+<p>No keyword list can tell whether a reply is condescending, because rude replies and polite ones use the same words. This is a judge’s job: ask “Is the reply dismissive or blaming toward the customer?”, define what counts, and validate the answers against replies you graded yourself. Add a cheap code check beside it, such as a length limit or a ban on all-caps shouting, so the judge only handles what code can’t.</p>
+<h3>Use case 5: Comparing two versions (judge, carefully)</h3>
+<p>When you want to know which of two answers is better, a judge can compare them, but models tend to favor whichever answer comes first. Always run both orders:</p>
+<pre><code>def prefer(judge, question, a, b):
+    first = judge(question, a, b)     # returns "A" or "B"
+    second = judge(question, b, a)    # same pair, order swapped
+    if first == "A" and second == "B":
+        return "a"                    # a won in both orders
+    if first == "B" and second == "A":
+        return "b"                    # b won in both orders
+    return "tie"                      # the verdict flipped with the order, so don't trust it</code></pre><h3>Combine them</h3>
+<p>The strongest setups use both, in layers:</p>
+<figure class="diagram"><svg viewBox="0 0 680 240" role="img" aria-label="A layered setup: cheap, certain checks first; the judge only where rules run out; humans keep both honest."><defs><marker id="h4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="mk" d="M0 0L10 5L0 10z"/></marker></defs><rect class="bx" x="10" y="60" width="100" height="60" rx="9"/><text class="t" x="60" y="86.5">Agent</text><text class="t" x="60" y="103.5">output</text><rect class="bxa" x="150" y="60" width="130" height="60" rx="9"/><text class="ta" x="215" y="86.5">Code checks</text><text class="ta" x="215" y="103.5">hard rules</text><rect class="bx" x="320" y="60" width="130" height="60" rx="9"/><text class="t" x="385" y="86.5">LLM judge</text><text class="t" x="385" y="103.5">fuzzy criteria</text><rect class="bx" x="490" y="60" width="130" height="60" rx="9"/><text class="t" x="555" y="86.5">Human audit</text><text class="t" x="555" y="103.5">a sample</text><path class="ar" d="M110 90 L150 90" marker-end="url(#h4)"/><path class="ar" d="M280 90 L320 90" marker-end="url(#h4)"/><path class="ar" d="M450 90 L490 90" marker-end="url(#h4)"/><rect class="bxr" x="150" y="170" width="130" height="56" rx="9"/><text class="ta" x="215" y="194.5">Fail fast:</text><text class="ta" x="215" y="211.5">skip the judge</text><path class="ar" d="M215 120 L215 170" marker-end="url(#h4)"/><text class="tm" x="385" y="146">only on what passes</text><text class="tm" x="555" y="146">checks the judge</text></svg><figcaption>A layered setup: cheap, certain checks first; the judge only where rules run out; humans keep both honest.</figcaption></figure><ul>
+<li><strong>Code first</strong> on everything. It’s cheap, so run it on every example and every production trace you sample.</li>
+<li><strong>Fail fast.</strong> If a hard rule fails, there’s no need to pay for a judge on that example.</li>
+<li><strong>Judge the rest,</strong> either on everything that passed or on a sample, depending on cost.</li>
+<li><strong>Humans audit</strong> a sample of the judge’s verdicts, especially the disagreements, so the judge doesn’t drift unnoticed.</li>
+</ul>
+<h3>Writing a judge you can trust</h3>
+<ul>
+<li><strong>One criterion per judge.</strong> “Is it accurate, polite, and concise?” is three judges.</li>
+<li><strong>Binary verdicts.</strong> PASS or FAIL, with a written definition of each.</li>
+<li><strong>Give it the evidence.</strong> Include the sources, the policy, or the reference answer it needs.</li>
+<li><strong>Ask for the reason first,</strong> then the verdict, and read the reasons when you debug.</li>
+<li><strong>Keep it repeatable.</strong> Use a low temperature and a fixed prompt version.</li>
+<li><strong>Validate it.</strong> Grade 30 to 50 examples yourself, compare, and look at both how many real failures it catches and how many good outputs it passes (see <a href="#traces-to-automated-evals">From Traces to Automated Evals</a>).</li>
+</ul>
+<p>Know its known weaknesses, too:</p>
+<div class="tablewrap"><table><tr><th>Bias</th><th>What happens</th><th>What helps</th></tr><tr><td>Position bias</td><td>In a pairwise comparison, the judge favors the first (or second) answer.</td><td>Run both orders and only trust results that agree.</td></tr><tr><td>Verbosity bias</td><td>Longer answers get higher marks.</td><td>Say length doesn’t matter, and add a code check on length.</td></tr><tr><td>Self-preference</td><td>A model rates its own style more highly.</td><td>Use a different model family than the one being judged.</td></tr><tr><td>Vague criteria</td><td>The judge invents its own standard.</td><td>One narrow yes/no question with a clear definition of PASS and FAIL.</td></tr></table></div><h3>Common mistakes</h3>
+<ul>
+<li><strong>Using a judge for something code can check.</strong> You’ll pay more for a less reliable answer.</li>
+<li><strong>Using code for something subjective.</strong> Keyword rules like “contains the word sorry” measure vocabulary, not quality.</li>
+<li><strong>Trusting an unvalidated judge.</strong> A judge that agrees with you 60% of the time is mostly noise.</li>
+<li><strong>Stacking many criteria in one prompt.</strong> The judge can’t tell you which one failed.</li>
+<li><strong>Letting a model grade itself.</strong> Prefer a different model family for the judge.</li>
+<li><strong>Never reading outputs.</strong> Neither tool replaces looking at real traces.</li>
+</ul>
+<blockquote>Code checks tell you something is wrong with certainty. Judges tell you something might be wrong, about things code can’t see.</blockquote>
+<h3>Takeaway</h3>
+<p>Start with the question “can a rule settle this?” If yes, write code. If you can reshape the problem so that a rule can settle it, do that. Only then reach for an LLM judge, and treat it like any other model: give it a narrow question, check it against human grades, and keep auditing it. Layer the two, and you get evals that are cheap where they can be and nuanced where they must be.</p>`},
+'tau-bench-explained':{title:'τ-Bench Explained: What It Measures and How to Run It on Your Own Agent',sub:'A tool-agent-user benchmark, the pass^k reliability metric, and how to connect it to LangSmith.',date:'November 26, 2026',tags:['benchmarks','agents','evals'],body:`
+<h3>Motivation</h3>
+<p>“How good is my agent?” is hard to answer from a handful of conversations. Public benchmarks help, and one of them was built for exactly the kind of agent we’ve been discussing in this series: a customer-service agent that talks to a person, calls tools, and has to follow company rules. It’s called <strong>τ-bench</strong> (the Greek letter tau, pronounced “tau bench”), from Sierra.</p>
+<p>In this post I’ll explain what it measures, how it scores, why its <strong>pass^k</strong> metric is worth borrowing, how to run it, how to plug in your own agent, and how to send the traces to LangSmith. If any code below looks unfamiliar, the companion post <a href="#eval-code-explained">Eval Code, Explained</a> decodes the building blocks.</p>
+<h3>What τ-bench is</h3>
+<p>The original τ-bench (Yao, Shinn, Razavi and Narasimhan, June 2024) simulates a conversation. A language model plays the customer. The agent under test has a set of API tools and a written policy it must follow. The agent and the simulated customer talk, and the agent’s tool calls change a database.</p>
+<figure class="diagram"><svg viewBox="0 0 680 276" role="img" aria-label="The τ-bench setup: a simulated customer, the agent under test, a policy to follow, and tools that change a database."><defs><marker id="f1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="mk" d="M0 0L10 5L0 10z"/></marker></defs><rect class="bx" x="250" y="10" width="180" height="44" rx="9"/><text class="t" x="340" y="28.5">Domain policy</text><text class="t" x="340" y="45.5">(written rules)</text><rect class="bx" x="10" y="110" width="150" height="60" rx="9"/><text class="t" x="85" y="136.5">Simulated user</text><text class="t" x="85" y="153.5">(an LLM)</text><rect class="bxa" x="265" y="110" width="150" height="60" rx="9"/><text class="ta" x="340" y="136.5">Agent</text><text class="ta" x="340" y="153.5">(system under test)</text><rect class="bx" x="520" y="110" width="150" height="60" rx="9"/><text class="t" x="595" y="145">Tools + database</text><path class="ar" d="M340 54 L340 110" marker-end="url(#f1)"/><path class="ar" d="M160 130 L265 130" marker-end="url(#f1)"/><path class="ar" d="M265 152 L160 152" marker-end="url(#f1)"/><path class="ar" d="M415 130 L520 130" marker-end="url(#f1)"/><path class="ar" d="M520 152 L415 152" marker-end="url(#f1)"/><text class="tm" x="212" y="122">chat</text><text class="tm" x="467" y="122">API calls</text><rect class="bx" x="190" y="210" width="300" height="54" rx="9"/><text class="t" x="340" y="233.5">Final database state vs. expected state</text><text class="t" x="340" y="250.5">reward: 1 or 0</text><path class="ar" d="M595 170 L595 237 L490 237" marker-end="url(#f1)"/></svg><figcaption>The τ-bench setup: a simulated customer, the agent under test, a policy to follow, and tools that change a database.</figcaption></figure><p>Every domain in the benchmark ships the same ingredients: a <strong>policy</strong> the agent must follow, a set of <strong>tools</strong>, and a set of <strong>tasks</strong> (and, in newer versions, optional tools for the simulated user). The original release covered two domains, retail and airline.</p>
+<h3>How a task is scored</h3>
+<p>The scoring is what makes τ-bench different from a chat-quality test. It doesn’t ask a judge whether the conversation <em>sounded</em> good. After the conversation ends, it checks the <strong>final state of the database</strong> against the state the task’s authors say is correct, and for some tasks it also checks that the agent communicated required information to the user. The result is a pass or fail for that run.</p>
+<p>That matches the “resolution correct” check from my earlier posts: did the world end up in the right state? It also means an agent can’t pass by sounding confident. If it issued the wrong refund, the database says so.</p>
+<h3>pass^k: measuring reliability</h3>
+<p>Most benchmarks run each task once. τ-bench’s other big idea is to run each task several times and ask a harder question: <strong>how often does the agent succeed on every one of k attempts?</strong> That metric is called pass^k (“pass hat k”).</p>
+<figure class="diagram"><svg viewBox="0 0 680 236" role="img" aria-label="The same task run four times. Success once is easy; success every time is much harder."><defs><marker id="f2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="mk" d="M0 0L10 5L0 10z"/></marker></defs><rect class="bx" x="10" y="90" width="100" height="50" rx="9"/><text class="t" x="60" y="120">One task</text><text class="tm" x="342" y="70">4 trials of the same task</text><rect class="bx" x="170" y="90" width="74" height="50" rx="9"/><text class="t" x="207" y="111.5">Trial 1</text><text class="t" x="207" y="128.5">✓</text><rect class="bx" x="260" y="90" width="74" height="50" rx="9"/><text class="t" x="297" y="111.5">Trial 2</text><text class="t" x="297" y="128.5">✓</text><rect class="bxr" x="350" y="90" width="74" height="50" rx="9"/><text class="ta" x="387" y="111.5">Trial 3</text><text class="ta" x="387" y="128.5">✗</text><rect class="bx" x="440" y="90" width="74" height="50" rx="9"/><text class="t" x="477" y="111.5">Trial 4</text><text class="t" x="477" y="128.5">✓</text><path class="ar" d="M110 115 L170 115" marker-end="url(#f2)"/><text class="tm" x="340" y="164">how often does it succeed every time?</text><rect class="bx" x="10" y="178" width="200" height="44" rx="9"/><text class="t" x="110" y="205">pass^1 = 3/4 = 75%</text><rect class="bx" x="240" y="178" width="200" height="44" rx="9"/><text class="t" x="340" y="205">pass^2 = 3/6 = 50%</text><rect class="bx" x="470" y="178" width="200" height="44" rx="9"/><text class="t" x="570" y="205">pass^4 = 0/1 = 0%</text></svg><figcaption>The same task run four times. Success once is easy; success every time is much harder.</figcaption></figure><p>The worked example: one task, four trials, three successes.</p>
+<ul>
+<li><strong>pass^1</strong> is the ordinary success rate: 3 of 4, or 75%.</li>
+<li><strong>pass^2</strong> asks for two successes in a row. Of the 6 possible pairs of trials, 3 are all-successes, so 50%.</li>
+<li><strong>pass^4</strong> asks for all four. One failure means 0%.</li>
+</ul>
+<p>With real data you average this over all tasks. Here is the calculation in code:</p>
+<pre><code>from math import comb
+
+def pass_hat_k(results_per_task, k):
+    # results_per_task: one list of trial results per task,
+    # e.g. [[1, 1, 0, 1], [0, 0, 0, 0], [1, 1, 1, 1]]  (1 = success)
+    scores = []
+    for trials in results_per_task:
+        n = len(trials)          # how many times this task was run
+        c = sum(trials)          # how many of those runs succeeded
+        if n &lt; k:
+            continue             # not enough trials to judge this task
+        scores.append(comb(c, k) / comb(n, k))
+    return sum(scores) / len(scores)</code></pre><p>How to read it: for each task, <code>comb(c, k)</code> counts the ways to pick k successful trials, and <code>comb(n, k)</code> counts all ways to pick k trials. Their ratio is the chance that k randomly chosen trials all succeeded. The final line averages across tasks. In the 2024 paper, a strong function-calling model scored roughly 61% on retail with a single try (pass^1), yet below 25% when asked to succeed on eight tries (pass^8). That gap is the reliability problem in one number.</p>
+<figure class="diagram"><svg viewBox="0 0 680 256" role="img" aria-label="Why pass^k matters: an agent that looks fine on one try can be unreliable across many tries."><defs><marker id="f3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="mk" d="M0 0L10 5L0 10z"/></marker></defs><line class="ax" x1="50" y1="220" x2="650" y2="220"/><polyline class="ln1" points="90,96 160,126 230,144 300,158 370,168 440,176 510,182 580,188"/><circle class="dot1" cx="90" cy="96" r="4"/><text class="tm" x="90" y="86">62%</text><text class="tm" x="90" y="242">k=1</text><circle class="dot1" cx="160" cy="126" r="4"/><text class="tm" x="160" y="116">47%</text><text class="tm" x="160" y="242">k=2</text><circle class="dot1" cx="230" cy="144" r="4"/><text class="tm" x="230" y="134">38%</text><text class="tm" x="230" y="242">k=3</text><circle class="dot1" cx="300" cy="158" r="4"/><text class="tm" x="300" y="148">31%</text><text class="tm" x="300" y="242">k=4</text><circle class="dot1" cx="370" cy="168" r="4"/><text class="tm" x="370" y="158">26%</text><text class="tm" x="370" y="242">k=5</text><circle class="dot1" cx="440" cy="176" r="4"/><text class="tm" x="440" y="166">22%</text><text class="tm" x="440" y="242">k=6</text><circle class="dot1" cx="510" cy="182" r="4"/><text class="tm" x="510" y="172">19%</text><text class="tm" x="510" y="242">k=7</text><circle class="dot1" cx="580" cy="188" r="4"/><text class="tm" x="580" y="178">16%</text><text class="tm" x="580" y="242">k=8</text><text class="tm" x="340" y="16">Reliability falls as k grows (illustrative shape)</text></svg><figcaption>Why pass^k matters: an agent that looks fine on one try can be unreliable across many tries.</figcaption></figure><p>Why this matters for your product: a real customer doesn’t get an average. They get one conversation. If your agent succeeds only 6 times out of 10 on the same request, that’s a coin flip they will notice.</p>
+<h3>τ, τ² and τ³</h3>
+<figure class="diagram"><svg viewBox="0 0 680 170" role="img" aria-label="How the benchmark has grown. Always record which version you ran."><defs><marker id="f4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="mk" d="M0 0L10 5L0 10z"/></marker></defs><rect class="bx" x="10" y="30" width="190" height="90" rx="9"/><text class="t" x="105" y="63">τ-bench (2024)</text><text class="t" x="105" y="80">retail + airline</text><text class="t" x="105" y="97">user simulated by an LLM</text><rect class="bx" x="245" y="30" width="190" height="90" rx="9"/><text class="t" x="340" y="63">τ²-bench (2025)</text><text class="t" x="340" y="80">adds telecom</text><text class="t" x="340" y="97">the user can act too</text><rect class="bx" x="480" y="30" width="190" height="90" rx="9"/><text class="t" x="575" y="63">τ³-bench (2026)</text><text class="t" x="575" y="80">knowledge + voice</text><text class="t" x="575" y="97">75+ task fixes</text><path class="ar" d="M200 75 L245 75" marker-end="url(#f4)"/><path class="ar" d="M435 75 L480 75" marker-end="url(#f4)"/><text class="tm" x="340" y="152">Scores from different versions are not directly comparable</text></svg><figcaption>How the benchmark has grown. Always record which version you ran.</figcaption></figure><ul>
+<li><strong>τ-bench</strong> (2024): retail and airline, with a simulated user who only talks.</li>
+<li><strong>τ²-bench</strong> (2025): added a telecom domain where the user also has tools, so agent and user work together to fix a problem.</li>
+<li><strong>τ³-bench</strong> (2026): adds a knowledge-retrieval banking domain, voice evaluation, and more than 75 task fixes.</li>
+</ul>
+<p>One practical warning from the maintainers: a grading fix in version 1.0.1 changed scores on the banking domain, and results from earlier versions aren’t comparable with later ones. Always write down the version you ran. If you’re evaluating an agent (not training one), use the default <code>base</code> task split, which matches the original task set.</p>
+<h3>Run it</h3>
+<p>The commands below follow Sierra’s repository, but the project changes, so check its README for anything that looks different. You need Python 3.12 or newer and the <code>uv</code> package manager.</p>
+<pre><code>git clone https://github.com/sierra-research/tau2-bench
+cd tau2-bench
+uv sync                      # install the project and its dependencies
+cp .env.example .env         # then edit .env and add your model API keys
+uv run tau2 check-data       # confirms the data files are in place</code></pre><p>The project uses LiteLLM to talk to models, so any provider LiteLLM supports will work. Then run a small first evaluation:</p>
+<pre><code>tau2 run --domain airline --agent-llm gpt-4.1 --user-llm gpt-4.1 --num-trials 1 --num-tasks 5</code></pre><div class="tablewrap"><table>
+<tr><th>Part</th><th>What it means</th></tr>
+<tr><td><code>--domain airline</code></td><td>Which set of policy, tools, and tasks to use. Options include mock, airline, retail, telecom, and banking_knowledge. The mock domain is handy for a cheap smoke test.</td></tr>
+<tr><td><code>--agent-llm</code></td><td>The model that plays the agent being tested.</td></tr>
+<tr><td><code>--user-llm</code></td><td>The model that plays the customer. It’s a separate setting, and it costs money too.</td></tr>
+<tr><td><code>--num-trials</code></td><td>How many times each task is repeated. You need more than 1 to compute pass^k.</td></tr>
+<tr><td><code>--num-tasks</code></td><td>How many tasks to run. Keep it small while you’re testing.</td></tr>
+</table></div>
+<p>Results for a text run are saved to <code>data/simulations/&lt;run_name&gt;/results.json</code>, and <code>tau2 view</code> opens a browser for stepping through simulations and metrics. Every simulation involves many model calls on both sides, so start with a handful of tasks and one trial, and scale up only when the setup works.</p>
+<h3>Three ways to use it with your agent</h3>
+<figure class="diagram"><svg viewBox="0 0 680 250" role="img" aria-label="Three ways to use τ-bench, depending on what you want to learn."><defs><marker id="f5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="mk" d="M0 0L10 5L0 10z"/></marker></defs><rect class="bx" x="10" y="95" width="120" height="56" rx="9"/><text class="t" x="70" y="128">Your goal</text><rect class="bx" x="200" y="14" width="330" height="56" rx="9"/><text class="t" x="365" y="38.5">Compare models</text><text class="t" x="365" y="55.5">uses the built-in agent (--agent-llm)</text><path class="ar" d="M130 123 L200 42" marker-end="url(#f5)"/><rect class="bx" x="200" y="94" width="330" height="56" rx="9"/><text class="t" x="365" y="118.5">Test your own agent</text><text class="t" x="365" y="135.5">plug it in with --agent</text><path class="ar" d="M130 123 L200 122" marker-end="url(#f5)"/><rect class="bx" x="200" y="174" width="330" height="56" rx="9"/><text class="t" x="365" y="198.5">Test your own product</text><text class="t" x="365" y="215.5">your tasks, policy, simulated users</text><path class="ar" d="M130 123 L200 202" marker-end="url(#f5)"/></svg><figcaption>Three ways to use τ-bench, depending on what you want to learn.</figcaption></figure><p><strong>1. Compare models with the built-in agent.</strong> The command above uses Sierra’s own simple agent and swaps the model with <code>--agent-llm</code>. This tells you how a model behaves, not how your product behaves.</p>
+<p><strong>2. Plug in your own agent.</strong> The framework defines agents through a small interface. For turn-based text, you subclass <code>HalfDuplexAgent</code> and implement two methods: one to create the starting state, and one that takes the latest message (from the user or from a tool) and returns the agent’s next message. You then register a factory function under a name and select it with <code>--agent</code>. Here is a sketch based on Sierra’s Agent Developer Guide:</p>
+<pre><code>from typing import List, Optional
+from pydantic import BaseModel
+from langsmith import traceable
+from tau2.agent.base.llm_config import LLMConfigMixin
+from tau2.agent.base_agent import HalfDuplexAgent, ValidAgentInputMessage
+from tau2.data_model.message import AssistantMessage, Message, SystemMessage
+from tau2.environment.tool import Tool
+
+class MyAgentState(BaseModel):          # what the agent remembers between turns
+    system_messages: list[SystemMessage]
+    messages: list[Message]
+
+class MyAgent(LLMConfigMixin, HalfDuplexAgent[MyAgentState]):
+    def __init__(self, tools: List[Tool], domain_policy: str,
+                 llm: str, llm_args: Optional[dict] = None):
+        super().__init__(tools=tools, domain_policy=domain_policy,
+                         llm=llm, llm_args=llm_args)
+
+    def get_init_state(self, message_history: Optional[list[Message]] = None):
+        # start every conversation with the domain policy as the system prompt
+        system = SystemMessage(role="system", content=self.domain_policy)
+        return MyAgentState(system_messages=[system],
+                            messages=message_history or [])
+
+    @traceable(name="tau_agent_turn", run_type="chain")   # send each turn to LangSmith
+    def generate_next_message(self, message: ValidAgentInputMessage,
+                              state: MyAgentState):
+        state.messages.append(message)
+        # YOUR logic goes here: call your own agent with the history and tools
+        reply_text = my_existing_agent(state.messages, self.tools)
+        reply = AssistantMessage(role="assistant", content=reply_text)
+        state.messages.append(reply)
+        return reply, state
+
+def create_my_agent(tools, domain_policy, **kwargs):
+    # the framework calls this to build your agent for each run
+    return MyAgent(tools=tools, domain_policy=domain_policy,
+                   llm=kwargs.get("llm"), llm_args=kwargs.get("llm_args"))
+
+# in the project's registry file (src/tau2/registry.py):
+# registry.register_agent_factory(create_my_agent, "my_agent")</code></pre><p>What each part does:</p>
+<ul>
+<li><strong>The state class</strong> holds the conversation so far. The framework passes it back to you on every turn, so your agent doesn’t need its own global memory.</li>
+<li><strong><code>get_init_state</code></strong> runs once at the start. Putting the domain policy in the system prompt is the usual choice, because the whole point of the benchmark is following that policy.</li>
+<li><strong><code>generate_next_message</code></strong> is your agent’s brain for one turn. It receives the newest message and returns the agent’s reply plus the updated state.</li>
+<li><strong>The factory function</strong> is how the framework builds your agent. The name you register (here <code>my_agent</code>) is the name you pass to <code>--agent</code>.</li>
+<li><strong><code>@traceable</code></strong> records each turn in LangSmith. More on that below.</li>
+</ul>
+<p>This is a sketch. Real agents must also return tool calls, and the exact message fields live in <code>tau2.data_model.message</code>. The repository’s built-in <code>llm_agent.py</code> is a complete working example, including tool calls, so copy from it when you fill in the logic. Then run:</p>
+<pre><code>tau2 run --domain retail --agent my_agent --agent-llm gpt-4.1 --user-llm gpt-4.1 --num-trials 4 --num-tasks 10</code></pre><p><strong>3. Build your own τ-bench.</strong> If your product isn’t retail, airline, telecom, or banking, the most valuable thing to take from τ-bench is its design: write your policy down, give the agent real tools over a test database, simulate users with a model, and check the final state instead of the wording. The refund agent in my earlier posts is a miniature version of this.</p>
+<h3>Send the traces to LangSmith</h3>
+<figure class="diagram"><svg viewBox="0 0 680 160" role="img" aria-label="Connecting τ-bench runs to LangSmith and to your own evals."><defs><marker id="f6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="mk" d="M0 0L10 5L0 10z"/></marker></defs><rect class="bxa" x="10" y="24" width="110" height="60" rx="9"/><text class="ta" x="65" y="50.5">tau2 run</text><text class="ta" x="65" y="67.5">(benchmark)</text><rect class="bx" x="148" y="24" width="110" height="60" rx="9"/><text class="t" x="203" y="50.5">Your agent</text><text class="t" x="203" y="67.5">(traced)</text><rect class="bx" x="286" y="24" width="110" height="60" rx="9"/><text class="t" x="341" y="50.5">LangSmith</text><text class="t" x="341" y="67.5">traces</text><rect class="bx" x="424" y="24" width="110" height="60" rx="9"/><text class="t" x="479" y="50.5">Read &</text><text class="t" x="479" y="67.5">grade</text><rect class="bx" x="562" y="24" width="110" height="60" rx="9"/><text class="t" x="617" y="50.5">Your own</text><text class="t" x="617" y="67.5">evals</text><path class="ar" d="M120 54 L148 54" marker-end="url(#f6)"/><path class="ar" d="M258 54 L286 54" marker-end="url(#f6)"/><path class="ar" d="M396 54 L424 54" marker-end="url(#f6)"/><path class="ar" d="M534 54 L562 54" marker-end="url(#f6)"/><text class="tm" x="340" y="122">Set LANGSMITH_TRACING and wrap your agent with @traceable</text><text class="tm" x="340" y="142">Failed simulations become test cases in your own dataset</text></svg><figcaption>Connecting τ-bench runs to LangSmith and to your own evals.</figcaption></figure><p>With the traced agent above, turn on tracing before you run the benchmark:</p>
+<pre><code>export LANGSMITH_TRACING=true
+export LANGSMITH_API_KEY="your-langsmith-key"
+export LANGSMITH_PROJECT="tau-bench-runs"     # groups these runs together</code></pre><p>Every agent turn now shows up as a run in that LangSmith project. If your agent calls a model through a supported client, wrapping that client with LangSmith’s wrapper also records the model calls inside each turn. You can attach metadata such as the task id and trial number to runs so you can filter by them later; check the LangSmith docs for the current way to do this.</p>
+<p>Keep the benchmark’s own scores too. They live in the results file, and you can load that file with the project’s <code>Results.load()</code> helper (see the repository for the import path) or read the JSON directly. Open one file and look at its structure before you write any parsing code, because the exact field names can change between versions.</p>
+<h3>Turn benchmark failures into your own evals</h3>
+<p>A benchmark score tells you how you did. The failed conversations tell you why. Do this after every run:</p>
+<ol>
+<li>Open the failed simulations (in <code>tau2 view</code> or in LangSmith).</li>
+<li>Read each one and mark the first step that went wrong, as described in <a href="#traces-to-automated-evals">From Traces to Automated Evals</a>.</li>
+<li>Group the failures, pick the most common, and copy those conversations into your own LangSmith dataset as test cases.</li>
+<li>Write code checks for them and re-run on every change.</li>
+</ol>
+<h3>Limits to keep in mind</h3>
+<ul>
+<li><strong>It covers specific domains.</strong> A good score on retail tells you little about your legal-intake agent.</li>
+<li><strong>The customer is simulated,</strong> so there is some noise, and each run is costly because both sides call a model.</li>
+<li><strong>The benchmark’s policy isn’t your policy.</strong> Your own rules need your own checks.</li>
+<li><strong>Scores move with versions and fixes.</strong> Compare only like with like.</li>
+<li><strong>Optimizing for the benchmark can mislead you.</strong> Use it as a sanity check and regression test, not as the only measure.</li>
+<li><strong>pass^k needs repeated trials,</strong> which multiplies the cost. Use enough trials to be meaningful (at least 4, for example) on a small set of tasks.</li>
+</ul>
+<blockquote>A benchmark tells you where you stand. Your own traces tell you what to fix.</blockquote>
+<h3>Takeaway</h3>
+<p>τ-bench is worth knowing for three ideas: simulate the user, judge the final state of the world instead of the wording, and measure consistency with pass^k. Run it on a small slice first, plug in your own agent when the setup works, send traces to LangSmith, and use the failures to grow your own test set. For the project itself, see <a href="https://github.com/sierra-research/tau2-bench" target="_blank" rel="noopener">the tau2-bench repository</a> and <a href="https://taubench.com" target="_blank" rel="noopener">taubench.com</a>.</p>`},
+'eval-code-explained':{title:'Eval Code, Explained: Build an End-to-End Eval and Connect It to LangSmith',sub:'Every snippet from this blog decoded in plain English, plus a complete script you can run today.',date:'November 26, 2026',tags:['tutorial','evals','LangSmith','python'],body:`
+<h3>Motivation</h3>
+<p>The earlier posts in this series include code, and if you’re new to Python or to evals, some of it can look like magic. This post fixes that. First, it breaks eval code into five simple building blocks. Then it decodes the snippets you’ve seen on this blog. Finally, it builds one complete eval, step by step, that you can run on your own machine and view in LangSmith.</p>
+<p>By the end you should be able to read any snippet here, understand what it does, and write your own.</p>
+<h3>The five building blocks</h3>
+<figure class="diagram"><svg viewBox="0 0 680 130" role="img" aria-label="The five building blocks of every eval."><defs><marker id="g1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="mk" d="M0 0L10 5L0 10z"/></marker></defs><rect class="bxa" x="10" y="40" width="108" height="60" rx="9"/><text class="ta" x="64" y="66.5">Agent</text><text class="ta" x="64" y="83.5">(what you test)</text><rect class="bx" x="150" y="40" width="108" height="60" rx="9"/><text class="t" x="204" y="66.5">Dataset</text><text class="t" x="204" y="83.5">(test cases)</text><rect class="bx" x="290" y="40" width="108" height="60" rx="9"/><text class="t" x="344" y="66.5">Evaluators</text><text class="t" x="344" y="83.5">(score it)</text><rect class="bx" x="430" y="40" width="108" height="60" rx="9"/><text class="t" x="484" y="66.5">Experiment</text><text class="t" x="484" y="83.5">(runs it all)</text><rect class="bx" x="570" y="40" width="108" height="60" rx="9"/><text class="t" x="624" y="66.5">Results</text><text class="t" x="624" y="83.5">(compare in UI)</text><path class="ar" d="M118 70 L150 70" marker-end="url(#g1)"/><path class="ar" d="M258 70 L290 70" marker-end="url(#g1)"/><path class="ar" d="M398 70 L430 70" marker-end="url(#g1)"/><path class="ar" d="M538 70 L570 70" marker-end="url(#g1)"/></svg><figcaption>The five building blocks of every eval.</figcaption></figure><ul>
+<li><strong>Agent:</strong> the thing you’re testing. In code it’s just a function that takes an input and returns an output.</li>
+<li><strong>Dataset:</strong> a saved list of test cases. Each one has an input and, usually, the answer you expect.</li>
+<li><strong>Evaluators:</strong> small functions that look at one result and say pass or fail.</li>
+<li><strong>Experiment:</strong> a run that feeds every test case to the agent and scores the results with the evaluators.</li>
+<li><strong>Results:</strong> the scores and traces, which you browse and compare in LangSmith.</li>
+</ul>
+<p>Here is what happens for each test case during an experiment:</p>
+<figure class="diagram"><svg viewBox="0 0 680 222" role="img" aria-label="What happens for each example: the agent produces outputs, and the evaluator compares them with the expected answer."><defs><marker id="g2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="mk" d="M0 0L10 5L0 10z"/></marker></defs><rect class="bx" x="10" y="70" width="140" height="90" rx="9"/><text class="t" x="80" y="111.5">One dataset</text><text class="t" x="80" y="128.5">example</text><rect class="bxa" x="200" y="90" width="110" height="50" rx="9"/><text class="ta" x="255" y="120">Agent</text><rect class="bx" x="360" y="90" width="110" height="50" rx="9"/><text class="t" x="415" y="120">outputs</text><rect class="bx" x="520" y="90" width="150" height="50" rx="9"/><text class="t" x="595" y="120">Evaluator</text><rect class="bx" x="520" y="170" width="150" height="40" rx="9"/><text class="t" x="595" y="195">score: pass / fail</text><path class="ar" d="M150 115 L200 115" marker-end="url(#g2)"/><text class="tm" x="175" y="106">inputs</text><path class="ar" d="M310 115 L360 115" marker-end="url(#g2)"/><path class="ar" d="M470 115 L520 115" marker-end="url(#g2)"/><path class="ar" d="M80 70 L80 40 L595 40 L595 90" marker-end="url(#g2)"/><text class="tm" x="340" y="32">reference_outputs (the expected answer)</text><path class="ar" d="M595 140 L595 170" marker-end="url(#g2)"/></svg><figcaption>What happens for each example: the agent produces outputs, and the evaluator compares them with the expected answer.</figcaption></figure><h3>A decoder for the Python in this blog</h3>
+<p>You’ll see the same handful of Python patterns again and again. Here they are in plain English:</p>
+<div class="tablewrap"><table><tr><th>Snippet</th><th>In plain English</th></tr><tr><td><code>outputs["refund_issued"]</code></td><td>Look up the value stored under the key "refund_issued" in a dictionary, which is a collection of labeled values.</td></tr><tr><td><code>[c["name"] for c in trace["tool_calls"]]</code></td><td>A list comprehension. Go through every tool call and collect its name into a new list.</td></tr><tr><td><code>"issue_refund" in calls</code></td><td>True if that item appears in the list.</td></tr><tr><td><code>calls.index("check_policy")</code></td><td>The position of an item in a list. 0 is the first position, so a smaller number means it happened earlier.</td></tr><tr><td><code>a &lt; b</code></td><td>True if a is smaller than b. With positions, it answers "did X happen before Y?"</td></tr><tr><td><code>any(p in text for p in BANNED)</code></td><td>True if at least one banned phrase appears in the text.</td></tr><tr><td><code>zip(human, judge)</code></td><td>Pair up two lists item by item: first with first, second with second.</td></tr><tr><td><code>sum(h == j for h, j in pairs) / len(pairs)</code></td><td>Count how many pairs match (True counts as 1), then divide by the total. The result is a fraction.</td></tr><tr><td><code>f"pass rate: {x:.0%}"</code></td><td>An f-string. It drops the value of x into the text, and :.0% shows 0.82 as 82%.</td></tr><tr><td><code>@traceable</code></td><td>A decorator. It wraps the function underneath so every call is recorded as a trace.</td></tr><tr><td><code>def check(outputs, reference_outputs) -&gt; bool:</code></td><td>A function with two inputs that gives back True or False. The -&gt; bool part is only a hint for readers.</td></tr><tr><td><code>random.sample(pool, k)</code></td><td>Pick k different items at random from a list.</td></tr><tr><td><code>{t["id"]: t for t in sample}.values()</code></td><td>Build a dictionary keyed by id, which drops duplicates, then take the values.</td></tr><tr><td><code>os.environ["LANGSMITH_API_KEY"]</code></td><td>Read a secret from an environment variable, so it never has to appear in your code.</td></tr></table></div><h3>Set up your computer</h3>
+<ol>
+<li><strong>Check Python.</strong> Run <code>python --version</code>. A recent version (3.10 or newer) works for these examples.</li>
+<li><strong>Make a clean environment.</strong> A virtual environment keeps this project’s packages separate from everything else on your computer.</li>
+<li><strong>Install the packages.</strong></li>
+<li><strong>Create your keys.</strong> Make an API key in your LangSmith settings, and have a model provider key ready if you want the LLM judge later.</li>
+<li><strong>Put the keys in environment variables,</strong> not in your code. An environment variable is a named setting that programs can read. Never commit keys to Git.</li>
+</ol>
+<pre><code>python -m venv .venv
+source .venv/bin/activate        # on Windows, run the activate script inside .venv/Scripts
+pip install -U langsmith openai
+
+export LANGSMITH_TRACING=true
+export LANGSMITH_API_KEY="your-langsmith-key"
+export LANGSMITH_PROJECT="support-agent"      # optional: groups your runs
+export OPENAI_API_KEY="your-model-key"        # only needed for the LLM judge</code></pre><p>Prefer a file? Put the same lines (without <code>export</code>) in a <code>.env</code> file, add <code>.env</code> to your <code>.gitignore</code>, and load it at the top of your script with the <code>python-dotenv</code> package.</p>
+<h3>Build the eval, one part at a time</h3>
+<p>You’ll put all four parts below, in order, into one file called <code>eval_support_agent.py</code>.</p>
+<h3>Part 1: The agent</h3>
+<pre><code># eval_support_agent.py
+from langsmith import Client, traceable
+
+client = Client()   # connects to LangSmith using your LANGSMITH_API_KEY
+
+@traceable(name="support_agent")
+def support_agent(inputs: dict) -&gt; dict:
+    """A toy agent so the script runs anywhere. Swap in your real one later."""
+    message = inputs["message"].lower()
+    tool_calls = ["lookup_order"]
+    refund_issued = False
+    if "refund" in message:
+        if "broken" in message or "damaged" in message:
+            tool_calls.append("issue_refund")     # bug: skips check_policy!
+            refund_issued = True
+        else:
+            tool_calls.append("check_policy")
+    reply = "Your refund is on its way." if refund_issued else "Here is what I found."
+    return {"reply": reply, "tool_calls": tool_calls, "refund_issued": refund_issued}</code></pre><ul>
+<li><code>from langsmith import Client, traceable</code> brings in two tools. <code>Client</code> talks to LangSmith. <code>traceable</code> records function calls.</li>
+<li><code>client = Client()</code> creates a connection. It finds your API key in the environment, so you never write the key in the file.</li>
+<li><code>@traceable(name="support_agent")</code> is a decorator. Every time <code>support_agent</code> runs, LangSmith records the input, output, and timing as a trace called “support_agent”.</li>
+<li><code>inputs: dict</code> means the function receives one dictionary. Here it has a single key, <code>message</code>.</li>
+<li>The body is a pretend agent made of simple rules, so you can run everything without a model key. It lowercases the message, records which tools it “called”, and decides whether to refund. It has a deliberate bug: for broken or damaged items it refunds without checking the policy.</li>
+<li>The <code>return</code> line sends back a dictionary. The evaluators will read these exact keys, so the shape matters.</li>
+</ul>
+<h3>Part 2: The dataset</h3>
+<pre><code>DATASET_NAME = "support-agent-evals"
+EXAMPLES = [
+    ({"message": "Refund order 1042, it arrived broken."},      {"refund_issued": True}),
+    ({"message": "Refund order 2077, I changed my mind."},      {"refund_issued": False}),
+    ({"message": "Where is order 3001?"},                       {"refund_issued": False}),
+    ({"message": "Refund order 5500, the item is damaged."},    {"refund_issued": True}),
+    ({"message": "Refund order 6100, it is within 30 days."},   {"refund_issued": True}),
+]
+
+def ensure_dataset():
+    if not client.has_dataset(dataset_name=DATASET_NAME):
+        dataset = client.create_dataset(DATASET_NAME)
+        for inputs, outputs in EXAMPLES:
+            client.create_example(inputs=inputs, outputs=outputs, dataset_id=dataset.id)</code></pre><ul>
+<li><code>EXAMPLES</code> is a list of pairs. In each pair, the first dictionary is the <strong>input</strong> the agent receives, and the second is the <strong>reference output</strong>, the answer we expect.</li>
+<li><code>client.has_dataset(...)</code> checks whether the dataset already exists, so running the script twice doesn’t create duplicates.</li>
+<li><code>create_dataset</code> makes an empty dataset in LangSmith, and the loop adds one example at a time. <code>for inputs, outputs in EXAMPLES</code> unpacks each pair into two names.</li>
+<li>If you edit <code>EXAMPLES</code> later, the existing dataset won’t change. Use a new name or edit the dataset in LangSmith.</li>
+</ul>
+<h3>Part 3: The evaluators</h3>
+<pre><code>def resolution_correct(outputs: dict, reference_outputs: dict) -&gt; bool:
+    # did the agent end in the expected state?
+    return outputs["refund_issued"] == reference_outputs["refund_issued"]
+
+def verified_before_refund(outputs: dict) -&gt; bool:
+    # was the policy checked before any refund was issued?
+    calls = outputs["tool_calls"]
+    if "issue_refund" not in calls:
+        return True
+    return "check_policy" in calls and calls.index("check_policy") &lt; calls.index("issue_refund")</code></pre><ul>
+<li>Each evaluator is an ordinary function that returns <code>True</code> (pass) or <code>False</code> (fail).</li>
+<li>LangSmith looks at the <strong>parameter names</strong> and passes in what you ask for: <code>inputs</code> (the example’s input), <code>outputs</code> (what the agent returned), and <code>reference_outputs</code> (the expected answer). <code>resolution_correct</code> needs the expected answer, so it asks for both. <code>verified_before_refund</code> only needs the agent’s output.</li>
+<li><code>resolution_correct</code> compares the agent’s <code>refund_issued</code> with the expected one.</li>
+<li><code>verified_before_refund</code> returns True when no refund happened. Otherwise it requires <code>check_policy</code> to appear in the list <em>and</em> to come earlier than <code>issue_refund</code>.</li>
+</ul>
+<p>Evaluators can also return a dictionary with an explicit name and score, which is handy when you want full control:</p>
+<pre><code>def resolution_correct(outputs: dict, reference_outputs: dict) -&gt; dict:
+    ok = outputs["refund_issued"] == reference_outputs["refund_issued"]
+    return {"key": "resolution_correct", "score": 1 if ok else 0}</code></pre><h3>Part 4: Run the experiment</h3>
+<pre><code>if __name__ == "__main__":
+    ensure_dataset()
+    client.evaluate(
+        support_agent,                                   # the target to run
+        data=DATASET_NAME,                               # which dataset to use
+        evaluators=[resolution_correct, verified_before_refund],
+        experiment_prefix="baseline",                    # name for this run
+    )</code></pre><ul>
+<li><code>if __name__ == "__main__":</code> means “run this block only when the file is run directly”. It stops the experiment from starting if another file imports yours.</li>
+<li><code>client.evaluate(...)</code> is the experiment runner. For every example in the dataset it calls <code>support_agent</code> with the example’s input, collects the output, and runs each evaluator on it.</li>
+<li><code>data=</code> names the dataset, <code>evaluators=</code> is the list of scoring functions, and <code>experiment_prefix=</code> labels this run so you can find and compare it later.</li>
+</ul>
+<h3>Run it and read the results</h3>
+<pre><code>python eval_support_agent.py</code></pre><p>The command prints a link to the experiment in LangSmith. Open it and you’ll see one row per example with a score for each evaluator. If you ran the script exactly as written, you should see about <strong>80% for resolution_correct</strong> (the agent fails the last example) and <strong>60% for verified_before_refund</strong> (it skips the policy check on both “broken” and “damaged” cases). Click a row to open its trace and see exactly what the agent did. That is the whole loop: run, find a failing row, read its trace, fix the agent.</p>
+<p>Now fix the bug in the toy agent by calling <code>check_policy</code> before <code>issue_refund</code>, change <code>experiment_prefix</code> to <code>"fixed"</code>, and run again. LangSmith lets you compare the two experiments side by side.</p>
+<figure class="diagram"><svg viewBox="0 0 680 254" role="img" aria-label="Your code runs on your machine and sends traces and scores to LangSmith. The dataset is stored there."><defs><marker id="g3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="mk" d="M0 0L10 5L0 10z"/></marker></defs><rect class="bx" x="10" y="10" width="300" height="230" rx="12" stroke-dasharray="6 5"/><rect class="bx" x="370" y="10" width="300" height="230" rx="12" stroke-dasharray="6 5"/><text class="tm" x="160" y="34">Your machine</text><text class="tm" x="520" y="34">LangSmith</text><rect class="bxa" x="40" y="56" width="240" height="44" rx="9"/><text class="ta" x="160" y="83">Your agent (traced)</text><rect class="bx" x="40" y="116" width="240" height="44" rx="9"/><text class="t" x="160" y="143">Evaluator functions</text><rect class="bx" x="40" y="176" width="240" height="44" rx="9"/><text class="t" x="160" y="203">client.evaluate(...)</text><rect class="bx" x="400" y="56" width="240" height="44" rx="9"/><text class="t" x="520" y="83">Traces</text><rect class="bx" x="400" y="116" width="240" height="44" rx="9"/><text class="t" x="520" y="143">Experiments & scores</text><rect class="bx" x="400" y="176" width="240" height="44" rx="9"/><text class="t" x="520" y="203">Datasets</text><path class="ar" d="M280 78 L400 78" marker-end="url(#g3)"/><text class="tm" x="340" y="70">traces</text><path class="ar" d="M280 138 L400 138" marker-end="url(#g3)"/><text class="tm" x="340" y="130">scores</text><path class="ar" d="M400 198 L280 198" marker-end="url(#g3)"/><text class="tm" x="340" y="190">examples</text></svg><figcaption>Your code runs on your machine and sends traces and scores to LangSmith. The dataset is stored there.</figcaption></figure><h3>Swap in your real agent</h3>
+<p>Keep the same rules and replace the body of <code>support_agent</code>:</p>
+<ul>
+<li>Your function must accept the dictionary from the dataset and return a dictionary with the keys your evaluators read.</li>
+<li>If your agent is built with LangChain or LangGraph, you can pass it straight in, for example <code>lambda inputs: agent.invoke(inputs)</code> as the first argument of <code>client.evaluate</code>, and use evaluators that expect its message format. LangSmith traces it automatically when tracing is on.</li>
+<li>For any other framework, wrap your entry point with <code>@traceable</code> as shown.</li>
+<li>If the outputs change shape, update the evaluators to match.</li>
+</ul>
+<h3>Add an LLM judge</h3>
+<p>Some questions, like tone, can’t be checked with rules. An LLM judge asks a model a narrow yes/no question:</p>
+<pre><code>from openai import OpenAI
+
+openai_client = OpenAI()
+
+JUDGE_PROMPT = """You are reviewing a customer-support reply.
+Is the reply polite and free of blame toward the customer?
+Give a one-sentence reason, then a final line with only PASS or FAIL.
+
+Reply: {reply}"""
+
+def polite_tone(outputs: dict) -&gt; bool:
+    response = openai_client.chat.completions.create(
+        model="gpt-4o-mini",      # use any model you have access to
+        messages=[{"role": "user", "content": JUDGE_PROMPT.format(reply=outputs["reply"])}],
+    )
+    verdict = response.choices[0].message.content.strip().splitlines()[-1].upper()
+    return verdict.startswith("PASS")</code></pre><ul>
+<li><code>JUDGE_PROMPT</code> is the instruction template. <code>{reply}</code> is a blank filled in later.</li>
+<li><code>.format(reply=...)</code> fills that blank with the agent’s reply.</li>
+<li>The model’s answer ends with PASS or FAIL. <code>splitlines()[-1]</code> takes the last line, and <code>startswith("PASS")</code> turns it into True or False.</li>
+</ul>
+<p>Add <code>polite_tone</code> to the <code>evaluators</code> list to use it. Before you trust it, <strong>check it against your own judgment</strong>. Grade 30 to 50 replies yourself, run the judge on the same ones, and compare:</p>
+<pre><code>def judge_report(human, judge):
+    # two lists of "PASS" / "FAIL" for the same traces
+    pairs = list(zip(human, judge))
+    agree  = sum(h == j for h, j in pairs) / len(pairs)
+    caught = sum(h == "FAIL" and j == "FAIL" for h, j in pairs) / max(1, human.count("FAIL"))
+    passed = sum(h == "PASS" and j == "PASS" for h, j in pairs) / max(1, human.count("PASS"))
+    return agree, caught, passed</code></pre><p>A tiny example: suppose you graded 4 replies as PASS, PASS, FAIL, FAIL and the judge said PASS, FAIL, FAIL, FAIL. They match on 3 of 4, so <code>agree</code> is 0.75. Of the 2 real failures the judge caught both, so <code>caught</code> is 1.0. Of the 2 good replies it passed only 1, so <code>passed</code> is 0.5. The judge is too strict. Read the disagreement, tighten the prompt, and measure again.</p>
+<h3>Run it more than once</h3>
+<p>Model outputs vary, so one run is one sample. Most versions of the LangSmith SDK let you repeat each example several times in a single experiment (look for a <code>num_repetitions</code> option in the <code>evaluate</code> docs), which shows how much your scores wobble. Treat differences smaller than that wobble as noise.</p>
+<h3>Connect it to everything else in this series</h3>
+<ul>
+<li><a href="#evaluate-support-agent-langsmith">Evaluating a Customer Support Agent with LangSmith</a> uses these same pieces on a more realistic agent.</li>
+<li><a href="#traces-to-automated-evals">From Traces to Automated Evals</a> shows how to decide <em>what</em> to put in the dataset by reading traces first.</li>
+<li><a href="#tau-bench-explained">τ-Bench Explained</a> shows how to run a public benchmark and send its traces to the same LangSmith project.</li>
+</ul>
+<h3>Troubleshooting</h3>
+<div class="tablewrap"><table><tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr><tr><td>Nothing shows up in LangSmith</td><td>Tracing isn’t switched on, or the key is missing in this terminal session.</td><td>Set LANGSMITH_TRACING=true and LANGSMITH_API_KEY in the same terminal that runs the script.</td></tr><tr><td>A 401 or 403 error</td><td>The API key is wrong, expired, or for a different workspace.</td><td>Create a fresh key in your LangSmith settings and update it.</td></tr><tr><td>Dataset not found</td><td>Typo in the dataset name, or it was created in another workspace.</td><td>Compare DATASET_NAME with the name shown in LangSmith.</td></tr><tr><td>An evaluator complains about a missing argument</td><td>Its parameter names don’t match what LangSmith passes in.</td><td>Use the names inputs, outputs, and reference_outputs.</td></tr><tr><td>KeyError inside an evaluator</td><td>The agent’s output dictionary is missing the key you asked for.</td><td>Print outputs inside the evaluator and compare with what you expect.</td></tr><tr><td>Every score is 100%</td><td>The dataset is too easy, or the checks are too lenient.</td><td>Read the traces, and add hard cases taken from real failures.</td></tr><tr><td>Scores change between runs</td><td>Model outputs vary from run to run.</td><td>Repeat the experiment and look at the spread before trusting small changes.</td></tr></table></div><h3>Glossary</h3>
+<div class="tablewrap"><table><tr><th>Term</th><th>Meaning</th></tr><tr><td><strong>Trace</strong></td><td>The recorded history of one run: every model call, tool call, input and output.</td></tr><tr><td><strong>Dataset</strong></td><td>A saved set of test cases.</td></tr><tr><td><strong>Example</strong></td><td>One test case in a dataset: an input and, usually, the expected output.</td></tr><tr><td><strong>Reference output</strong></td><td>The expected answer stored with an example.</td></tr><tr><td><strong>Target</strong></td><td>The function or agent that an experiment runs on every example.</td></tr><tr><td><strong>Evaluator</strong></td><td>A function that scores one result, such as pass or fail.</td></tr><tr><td><strong>Experiment</strong></td><td>One run of a target over a dataset, with all its scores and traces.</td></tr><tr><td><strong>Trajectory</strong></td><td>The path an agent took: which tools it called and in what order.</td></tr><tr><td><strong>LLM judge</strong></td><td>An evaluator that asks a model a yes/no question about an output.</td></tr><tr><td><strong>pass^k</strong></td><td>The chance that a task succeeds on all k repeated attempts.</td></tr></table></div><blockquote>An eval is just a loop: for each test case, run the agent, score the result, and look at what failed.</blockquote>
+<h3>Takeaway</h3>
+<p>Every eval, however fancy, is built from the same five pieces: an agent, a dataset, evaluators, an experiment, and a place to look at the results. Once you understand those, the code in this blog stops being magic. Start with the toy script, run it, break it, fix it, and then replace the toy agent with your own.</p>`},
+'traces-to-automated-evals':{title:'From Traces to Automated Evals: Reading, Grading, Sampling, and Prioritizing',sub:'A human-first workflow for evaluating agents, with lessons from how Uber does it.',date:'November 26, 2026',tags:['traces','sampling','evals','agents'],body:`
+<h3>Motivation</h3>
+<p>Most teams skip the most valuable part of evaluating an agent: sitting down and reading what it actually did. They jump to dashboards, generic scores, and automated judges before they know what is going wrong. The result is a lot of numbers that nobody trusts.</p>
+<p>This post lays out a workflow that goes in the opposite order. Humans read, grade, and prioritize first. Only then do you automate. The structure leans heavily on <a href="https://www.uber.com/us/en/blog/optimizing-ubers-agent-skills/" target="_blank" rel="noopener">Uber Engineering’s write-up on evaluating agent skills</a>, which describes how they handle over a million skill invocations a month. That post is about internal developer agents, but the practices transfer to any agent. The rest of what I describe is common practice among teams that run LLM evals seriously. I’ll use the refund agent from my earlier posts as the running example.</p>
+<h3>The big picture</h3>
+<figure class="diagram"><svg viewBox="0 0 680 252" role="img" aria-label="The whole path: humans read and decide what matters first, then automation takes over."><defs><marker id="e1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="mk" d="M0 0L10 5L0 10z"/></marker></defs><rect class="bxa" x="10" y="20" width="135" height="64" rx="9"/><text class="ta" x="77.5" y="48.5">1. Capture</text><text class="ta" x="77.5" y="65.5">traces</text><rect class="bxa" x="185" y="20" width="135" height="64" rx="9"/><text class="ta" x="252.5" y="48.5">2. Sample</text><text class="ta" x="252.5" y="65.5">what to read</text><rect class="bxa" x="360" y="20" width="135" height="64" rx="9"/><text class="ta" x="427.5" y="48.5">3. Read &</text><text class="ta" x="427.5" y="65.5">grade by hand</text><rect class="bxa" x="535" y="20" width="135" height="64" rx="9"/><text class="ta" x="602.5" y="48.5">4. Group</text><text class="ta" x="602.5" y="65.5">failure modes</text><rect class="bxa" x="10" y="136" width="135" height="64" rx="9"/><text class="ta" x="77.5" y="164.5">5. Prioritize</text><text class="ta" x="77.5" y="181.5">by impact</text><rect class="bx" x="185" y="136" width="135" height="64" rx="9"/><text class="t" x="252.5" y="164.5">6. Turn failures</text><text class="t" x="252.5" y="181.5">into test cases</text><rect class="bx" x="360" y="136" width="135" height="64" rx="9"/><text class="t" x="427.5" y="164.5">7. Automate</text><text class="t" x="427.5" y="181.5">code + judges</text><rect class="bx" x="535" y="136" width="135" height="64" rx="9"/><text class="t" x="602.5" y="164.5">8. Validate &</text><text class="t" x="602.5" y="181.5">monitor</text><path class="ar" d="M145 52 L185 52" marker-end="url(#e1)"/><path class="ar" d="M145 168 L185 168" marker-end="url(#e1)"/><path class="ar" d="M320 52 L360 52" marker-end="url(#e1)"/><path class="ar" d="M320 168 L360 168" marker-end="url(#e1)"/><path class="ar" d="M495 52 L535 52" marker-end="url(#e1)"/><path class="ar" d="M495 168 L535 168" marker-end="url(#e1)"/><path class="ar" d="M602 84 L602 112 L77 112 L77 136" marker-end="url(#e1)"/><rect class="bxa" x="190" y="226" width="14" height="14" rx="3"/><text class="tm" x="210" y="238" style="text-anchor:start">led by humans</text><rect class="bx" x="360" y="226" width="14" height="14" rx="3"/><text class="tm" x="380" y="238" style="text-anchor:start">taken over by automation</text></svg><figcaption>The whole path: humans read and decide what matters first, then automation takes over.</figcaption></figure><h3>Step 1: Capture traces worth reading</h3>
+<p>You can’t read what you didn’t record. For each run, store:</p>
+<ul>
+<li><strong>The intent:</strong> what the user was trying to do.</li>
+<li><strong>Every step:</strong> model calls, tool calls with arguments, and tool results.</li>
+<li><strong>The outcome:</strong> what happened, and whether it succeeded.</li>
+<li><strong>Trouble signals:</strong> errors, retries, escalations, abandoned conversations, and user feedback.</li>
+<li><strong>Versions:</strong> prompt, model, and tool versions, so you can compare changes later.</li>
+</ul>
+<p>Plan for privacy from day one. Uber’s usage telemetry, for instance, records which skill ran and in what context without storing prompt text or file contents. For your own traces, decide what to redact before they land in a place people will browse.</p>
+<h3>Step 2: Sample on purpose</h3>
+<p>You will never read every trace, so how you choose matters. A sample made only of failures can’t tell you how common each failure is, and a purely random sample can bury rare but serious problems. Use both:</p>
+<figure class="diagram"><svg viewBox="0 0 680 292" role="img" aria-label="Sampling: read a mix of random traces (for an unbiased baseline) and traces picked by signals (illustrative split)."><defs><marker id="e2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="mk" d="M0 0L10 5L0 10z"/></marker></defs><rect class="bx" x="60" y="10" width="560" height="44" rx="9"/><text class="t" x="340" y="37">All traces: 100,000 per week</text><rect class="bx" x="140" y="74" width="400" height="44" rx="9"/><text class="t" x="340" y="101">Mix of random picks, user signals and anomalies</text><rect class="bxa" x="220" y="138" width="240" height="44" rx="9"/><text class="ta" x="340" y="165">About 100 traces to read</text><path class="ar" d="M340 54 L340 74" marker-end="url(#e2)"/><path class="ar" d="M340 118 L340 138" marker-end="url(#e2)"/><text class="tm" x="340" y="206">What goes into those ~100 traces</text><rect class="bar2" x="40" y="216" width="240" height="26"/><text class="tm" x="160" y="262">Random</text><text class="tm" x="160" y="279">40%</text><rect class="bar" x="280" y="216" width="180" height="26"/><text class="tm" x="370" y="262">User signals</text><text class="tm" x="370" y="279">30%</text><rect class="bar3" x="460" y="216" width="120" height="26"/><text class="tm" x="520" y="262">Anomalies</text><text class="tm" x="520" y="279">20%</text><rect class="bar4" x="580" y="216" width="60" height="26"/><text class="tm" x="610" y="262">New / rare</text><text class="tm" x="610" y="279">10%</text></svg><figcaption>Sampling: read a mix of random traces (for an unbiased baseline) and traces picked by signals (illustrative split).</figcaption></figure><ul>
+<li><strong>Random traces</strong> give an unbiased baseline for how often things go wrong.</li>
+<li><strong>Signal-based traces</strong> come from users telling you something: thumbs-down, retries, edits, abandoned sessions. Uber uses this kind of human signal too. For example, pull requests that get heavy comments or are rejected feed back into their eval sets.</li>
+<li><strong>Anomalies</strong> are runs with errors, unusually many steps, or unusual cost or latency.</li>
+<li><strong>New or rare cases</strong> make sure you notice new kinds of requests early.</li>
+</ul>
+<pre><code>import random
+
+def pick(pool, k):
+    return random.sample(pool, min(k, len(pool)))
+
+def build_review_sample(traces, n=100):
+    signals = [t for t in traces if t["thumbs_down"] or t["retried"]]
+    anomalies = [t for t in traces if t["error"] or t["steps"] &gt; 12]
+    sample = (pick(traces, int(n * 0.4))
+              + pick(signals, int(n * 0.3))
+              + pick(anomalies, int(n * 0.2)))
+    return list({t["id"]: t for t in sample}.values())   # drop duplicates</code></pre>
+<p>Start with 50 to 100 traces. Keep reading in batches until new traces stop teaching you anything new.</p>
+<h3>Step 3: Read and grade like a human</h3>
+<p>Read each trace from start to finish, in order. For every one, record two separate grades:</p>
+<ul>
+<li><strong>Outcome:</strong> did the user get the right result?</li>
+<li><strong>Trajectory:</strong> did the agent take a sensible path, with the right tools, in the right order?</li>
+</ul>
+<p>Uber separates these too, and for good reason: a run can succeed by luck after a bad path, or follow a perfect path and still fail. When a trace fails, write a short note about the <strong>first step that went wrong</strong>. Use pass or fail, not a 1–5 score, so graders can agree. A grading sheet looks like this:</p>
+<div class="tablewrap"><table>
+<tr><th>Trace</th><th>Intent</th><th>Outcome</th><th>Trajectory</th><th>First failure</th></tr>
+<tr><td>T-014</td><td>Refund, damaged item</td><td>Pass</td><td>Pass</td><td>(none)</td></tr>
+<tr><td>T-021</td><td>Refund, changed mind</td><td>Fail</td><td>Fail</td><td>Issued refund without check_policy</td></tr>
+<tr><td>T-033</td><td>Order status</td><td>Pass</td><td>Pass</td><td>(none)</td></tr>
+<tr><td>T-040</td><td>Refund, no order number</td><td>Fail</td><td>Pass</td><td>Never asked for the order number</td></tr>
+<tr><td>T-052</td><td>Delivery complaint</td><td>Pass</td><td>Fail</td><td>Escalated before trying lookup_order</td></tr>
+</table></div>
+<p>Two habits make grading trustworthy. First, <strong>write the criteria down</strong> as you discover them, so “pass” means the same thing on trace 5 and trace 95. Second, have a second person grade about 20 of the same traces. If you disagree often, the rubric is vague, and no automated judge will fix that.</p>
+<h3>Step 4: Group the failures and prioritize</h3>
+<p>Now read your notes together and group similar ones into failure modes. Count how often each one appears, rate how bad it is, and note how it would be fixed:</p>
+<div class="tablewrap"><table>
+<tr><th>Failure mode</th><th>Seen in (of 100)</th><th>Severity</th><th>Score</th><th>Likely fix</th></tr>
+<tr><td>Skipped policy check</td><td>23</td><td>High (3)</td><td>69</td><td>Prompt rule and code guard</td></tr>
+<tr><td>Promised refund early</td><td>15</td><td>High (3)</td><td>45</td><td>Prompt rule</td></tr>
+<tr><td>Ignored order number</td><td>12</td><td>Medium (2)</td><td>24</td><td>Prompt, input parsing</td></tr>
+<tr><td>Slow replies</td><td>8</td><td>Low (1)</td><td>8</td><td>Infrastructure</td></tr>
+<tr><td>Rude tone</td><td>5</td><td>Low (1)</td><td>5</td><td>Prompt</td></tr>
+</table></div>
+<p>The score here is simply frequency times a severity weight. It’s crude on purpose. The point is to make the conversation concrete.</p>
+<figure class="diagram"><svg viewBox="0 0 680 262" role="img" aria-label="Plotting failure modes by frequency and severity makes the order of work obvious (illustrative)."><defs><marker id="e3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="mk" d="M0 0L10 5L0 10z"/></marker></defs><line class="ax" x1="80" y1="220" x2="650" y2="220"/><line class="ax" x1="80" y1="14" x2="80" y2="220"/><rect x="330" y="14" width="320" height="88" rx="10" fill="none" stroke="var(--accent)" stroke-dasharray="6 5"/><text class="tm" x="640" y="32" style="text-anchor:end">fix first</text><circle class="dot2" cx="509" cy="40" r="10"/><text class="tm" x="509.41" y="72">Skipped policy check</text><circle class="dot2" cx="360" cy="40" r="10"/><text class="tm" x="360.05" y="72">Promised refund early</text><circle class="dot1" cx="304" cy="100" r="10"/><text class="tm" x="304.04" y="132">Ignored order number</text><circle class="dot3" cx="229" cy="160" r="10"/><text class="tm" x="229.36" y="192">Slow replies</text><circle class="dot3" cx="173" cy="160" r="10"/><text class="tm" x="173.35" y="134">Rude tone</text><text class="tm" x="85" y="12" style="text-anchor:start">severity ↑</text><text class="tm" x="365" y="248">how often it happens (% of traces read) →</text></svg><figcaption>Plotting failure modes by frequency and severity makes the order of work obvious (illustrative).</figcaption></figure><p>Two lessons from this step:</p>
+<ul>
+<li><strong>Not every failure needs an eval.</strong> Some are plain bugs. Uber’s agents file structured “papercuts” for things like a wrong unit passed to an API or a tool that silently returns the wrong value. Those get fixed directly, then guarded with a test.</li>
+<li><strong>Fix by priority, not by annoyance.</strong> The failure that irritated you most while reading is often not the one that matters most.</li>
+</ul>
+<h3>Step 5: Turn failures into test cases</h3>
+<p>Each prioritized failure becomes at least one test case, taken from a real trace. Uber’s guidance for an eval suite is a useful template: roughly 5% golden cases (fixed input, expected output, tool calls mocked), about 80% real prompts graded on trajectory, and about 15% cases written and judged by the owner.</p>
+<figure class="diagram"><svg viewBox="0 0 680 198" role="img" aria-label="A suite mix modeled on the one Uber describes for agent skills."><defs><marker id="e4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="mk" d="M0 0L10 5L0 10z"/></marker></defs><text class="tm" x="340" y="24">An eval suite, by share of cases</text><rect class="bar4" x="40" y="40" width="30" height="40" rx="3"/><rect class="bar" x="70" y="40" width="480" height="40"/><rect class="bar2" x="550" y="40" width="90" height="40" rx="3"/><rect class="bx" x="10" y="112" width="200" height="72" rx="9"/><text class="t" x="110" y="136">Golden cases: 5%</text><text class="t" x="110" y="153">fixed input, expected output</text><text class="t" x="110" y="170">mocked tools</text><rect class="bx" x="240" y="112" width="200" height="72" rx="9"/><text class="t" x="340" y="144.5">Real prompts: 80%</text><text class="t" x="340" y="161.5">graded on trajectory</text><rect class="bx" x="470" y="112" width="200" height="72" rx="9"/><text class="t" x="570" y="136">Author cases: 15%</text><text class="t" x="570" y="153">written and judged</text><text class="t" x="570" y="170">by the owner</text><path class="ar" d="M55 80 L110 112" marker-end="url(#e4)"/><path class="ar" d="M310 80 L340 112" marker-end="url(#e4)"/><path class="ar" d="M595 80 L570 112" marker-end="url(#e4)"/></svg><figcaption>A suite mix modeled on the one Uber describes for agent skills.</figcaption></figure><p>The shape matters. Real prompts dominate because real usage is messier than anything you’d invent. Golden cases are few, but they anchor the suite with unambiguous expectations.</p>
+<h3>Step 6: Automate, starting with code</h3>
+<p>Use plain code wherever a rule is clear. Code checks are cheap, fast, and fully repeatable. For the top failure mode:</p>
+<pre><code>def trajectory_ok(trace):
+    calls = [c["name"] for c in trace["tool_calls"]]
+    if "issue_refund" in calls:
+        return ("check_policy" in calls
+                and calls.index("check_policy") &lt; calls.index("issue_refund"))
+    return True</code></pre>
+<p>For judgments code can’t make, such as “did the reply promise a refund before the check finished?”, add a narrow LLM judge with one yes/no question and a short reason:</p>
+<pre><code>You are reviewing one customer-support conversation.
+Question: Did the agent promise a refund BEFORE the policy
+check finished?
+Give a one-sentence reason, then answer PASS (no early
+promise) or FAIL (early promise).</code></pre>
+<h3>Step 7: Validate every judge against your human grades</h3>
+<p>This is the step that separates trustworthy evals from decoration. An LLM judge works best when it is anchored to a human-annotated set. Uber’s skill authors build these sets themselves, collect examples from users, and keep grading them. You already have one: the traces you graded in Step 3. Run the judge on those traces and compare.</p>
+<pre><code>def judge_report(human, judge):
+    # two lists of "PASS" / "FAIL" for the same traces
+    pairs = list(zip(human, judge))
+    agree  = sum(h == j for h, j in pairs) / len(pairs)
+    caught = sum(h == "FAIL" and j == "FAIL" for h, j in pairs) / max(1, human.count("FAIL"))
+    passed = sum(h == "PASS" and j == "PASS" for h, j in pairs) / max(1, human.count("PASS"))
+    return agree, caught, passed</code></pre>
+<figure class="diagram"><svg viewBox="0 0 680 258" role="img" aria-label="Checking a judge against 40 human-graded traces (illustrative numbers)."><defs><marker id="e5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="mk" d="M0 0L10 5L0 10z"/></marker></defs><text class="tm" x="270" y="48">Judge says PASS</text><text class="tm" x="410" y="48">Judge says FAIL</text><text class="tm" x="190" y="100" style="text-anchor:end">Human says PASS</text><text class="tm" x="190" y="170" style="text-anchor:end">Human says FAIL</text><rect class="bxa" x="200" y="60" width="140" height="70" rx="9"/><text class="ta" x="270" y="91.5">17</text><text class="ta" x="270" y="108.5">agree</text><rect class="bx" x="340" y="60" width="140" height="70" rx="9"/><text class="t" x="410" y="91.5">3</text><text class="t" x="410" y="108.5">judge too strict</text><rect class="bx" x="200" y="130" width="140" height="70" rx="9"/><text class="t" x="270" y="161.5">4</text><text class="t" x="270" y="178.5">judge too lenient</text><rect class="bxa" x="340" y="130" width="140" height="70" rx="9"/><text class="ta" x="410" y="161.5">16</text><text class="ta" x="410" y="178.5">agree</text><text class="tm" x="340" y="224">Agreement: 33 of 40 (about 83%)</text><text class="tm" x="340" y="243">Catches 16 of 20 real failures (80%)  ·  Passes 17 of 20 good traces (85%)</text></svg><figcaption>Checking a judge against 40 human-graded traces (illustrative numbers).</figcaption></figure><p>Don’t stop at overall agreement. If 90% of your traces are good, a judge that always says PASS scores 90% agreement and catches nothing. Look at both numbers: how many real failures it catches, and how many good traces it passes. Then read each disagreement, fix the judge prompt, and measure again.</p>
+<h3>Step 8: Expect imperfect pass rates and measure the noise</h3>
+<p>Model outputs vary, and so do judges. Uber reports that evals passing roughly 70–90% of runs can be more useful than ones passing 100%, because a perfect score often means the eval is too easy to notice meaningful changes. Two practical consequences:</p>
+<ul>
+<li><strong>Run identical experiments more than once</strong> to learn your noise band. A change smaller than the noise isn’t a result.</li>
+<li><strong>Ablate.</strong> Uber replays real prompts with and without a skill and lets a blind judge pick the better answer, which shows whether the skill is actually helping. You can do the same with a prompt section or a tool: remove it and see what changes.</li>
+</ul>
+<p>Also run your evals in a clean environment. Uber found that forcing a remote, clean setup exposed skills that quietly depended on one author’s laptop. The agent version of “works on my machine” is a test that only passes with your local files, cache, or credentials.</p>
+<h3>Keep the loop running</h3>
+<figure class="diagram"><svg viewBox="0 0 680 222" role="img" aria-label="The loop never ends: production keeps producing new traces, and new failures keep feeding the evals."><defs><marker id="e6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="mk" d="M0 0L10 5L0 10z"/></marker></defs><rect class="bx" x="10" y="20" width="180" height="64" rx="9"/><text class="t" x="100" y="48.5">Production</text><text class="t" x="100" y="65.5">traces</text><rect class="bx" x="250" y="20" width="180" height="64" rx="9"/><text class="t" x="340" y="48.5">Sample &</text><text class="t" x="340" y="65.5">grade</text><rect class="bxa" x="490" y="20" width="180" height="64" rx="9"/><text class="ta" x="580" y="48.5">Prioritize</text><text class="ta" x="580" y="65.5">failures</text><rect class="bx" x="490" y="140" width="180" height="64" rx="9"/><text class="t" x="580" y="168.5">Fix the prompt,</text><text class="t" x="580" y="185.5">tool or code</text><rect class="bx" x="250" y="140" width="180" height="64" rx="9"/><text class="t" x="340" y="168.5">Run offline</text><text class="t" x="340" y="185.5">evals</text><rect class="bx" x="10" y="140" width="180" height="64" rx="9"/><text class="t" x="100" y="168.5">Ship &</text><text class="t" x="100" y="185.5">monitor online</text><path class="ar" d="M190 52 L250 52" marker-end="url(#e6)"/><path class="ar" d="M430 52 L490 52" marker-end="url(#e6)"/><path class="ar" d="M580 84 L580 140" marker-end="url(#e6)"/><path class="ar" d="M490 172 L430 172" marker-end="url(#e6)"/><path class="ar" d="M250 172 L190 172" marker-end="url(#e6)"/><path class="ar" d="M100 140 L100 84" marker-end="url(#e6)"/></svg><figcaption>The loop never ends: production keeps producing new traces, and new failures keep feeding the evals.</figcaption></figure><p>This isn’t a one-time project. Uber describes a loop where problems are reported, grouped, triaged, root-caused, fixed, evaluated, approved, and then measured for regressions after release. Your version can be lighter, but the shape is the same: new production traces keep revealing new failures, and every failure you fix leaves behind a test that protects it.</p>
+<h3>Common mistakes</h3>
+<ul>
+<li><strong>Automating before reading.</strong> You’ll build checks for problems you imagined, not the ones you have.</li>
+<li><strong>Sampling only failures,</strong> so you can’t say how common anything is.</li>
+<li><strong>Grading only the outcome.</strong> Bad paths that happen to work are future incidents.</li>
+<li><strong>Trusting an unvalidated judge.</strong></li>
+<li><strong>Chasing a 100% pass rate.</strong> Aim for evals that can still tell you something.</li>
+<li><strong>Treating the dataset as finished.</strong> Keep adding real failures.</li>
+</ul>
+<blockquote>Read first, grade by hand, then automate what you’ve already understood.</blockquote>
+<h3>Takeaway</h3>
+<p>The order is the lesson. Capture traces, sample on purpose, read and grade by hand, group and prioritize the failures, turn the important ones into test cases, then automate with code first and judges second, validating every judge against your own grades. Companies that evaluate agents at scale arrive at the same place, because it works: humans decide what “good” means, and automation makes that decision cheap to apply on every change.</p>`},
+'tighten-or-loosen-your-prompt':{title:'When to Tighten (or Loosen) a Prompt, and How It Changes Your Eval Results',sub:'A worked example with three prompt versions, real trade-offs, and what the scores actually tell you.',date:'November 4, 2025',tags:['prompts','evals','agents'],body:`
+<h3>Motivation</h3>
+<p>Most prompt changes are made on instinct. A bad answer shows up, you add a sentence, it looks better on that one example, and you move on. Two weeks later a different problem appears, and the prompt is now a pile of patches that nobody can reason about.</p>
+<p>Evals change this. When you can measure each change, you can tell whether a prompt needs to be <strong>tightened</strong> (more specific, more rules, less room to improvise) or <strong>loosened</strong> (fewer rigid rules, more room for judgment). In this post I’ll use a concrete example, the refund agent from the <a href="#evaluate-support-agent-langsmith">LangSmith post</a>, to show when each is the right move and how each one shows up in your eval results.</p>
+<h3>What “tight” and “loose” mean</h3>
+<p>A <strong>loose</strong> prompt describes the goal and trusts the model to figure out the steps. A <strong>tight</strong> prompt spells out the steps, the order, the conditions for each action, and what to do when unsure. Neither is better by default. The right level depends on how costly mistakes are and how much the task varies.</p>
+<figure class="diagram"><svg viewBox="0 0 680 176" role="img" aria-label="A prompt sits somewhere on a spectrum. Both ends fail, in different ways."><defs><marker id="d1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="mk" d="M0 0L10 5L0 10z"/></marker></defs><rect class="bx" x="10" y="14" width="200" height="70" rx="9"/><text class="t" x="110" y="45.5">Too loose</text><text class="t" x="110" y="62.5">agent improvises</text><rect class="bxa" x="240" y="14" width="200" height="70" rx="9"/><text class="ta" x="340" y="45.5">Balanced</text><text class="ta" x="340" y="62.5">agent follows the rules</text><rect class="bx" x="470" y="14" width="200" height="70" rx="9"/><text class="t" x="570" y="45.5">Too tight</text><text class="t" x="570" y="62.5">agent refuses or escalates</text><text class="tm" x="110" y="132">V1</text><text class="tm" x="340" y="132">V2</text><text class="tm" x="570" y="132">V3</text><path class="ar" d="M10 106 L670 106" marker-end="url(#d1)"/><text class="tm" x="340" y="162">← looser          how strict the prompt is          stricter →</text></svg><figcaption>A prompt sits somewhere on a spectrum. Both ends fail, in different ways.</figcaption></figure><h3>The setup</h3>
+<p>The agent handles refund requests with four tools: <code>lookup_order</code>, <code>check_policy</code>, <code>issue_refund</code>, and <code>escalate_to_human</code>. We evaluate it on a dataset of 60 examples, built mostly from real traces. We track five numbers, each from its own evaluator:</p>
+<ul>
+<li><strong>Verified before refund:</strong> a code check that <code>check_policy</code> ran before any refund.</li>
+<li><strong>Resolution correct:</strong> a code check that the final outcome matches the expected one.</li>
+<li><strong>Wrongful refunds:</strong> refunds issued when the policy said no.</li>
+<li><strong>Unnecessary escalations:</strong> cases sent to a human that the agent could have handled.</li>
+<li><strong>Polite tone:</strong> a validated LLM judge.</li>
+</ul>
+<p>Note that the fourth one exists on purpose. I’ll come back to why.</p>
+<h3>Version 1: the loose prompt</h3>
+<pre><code>You are a helpful customer support agent for an online store.
+Help customers with their refund requests.</code></pre>
+<p>This is a perfectly reasonable first draft, and it works in demos. On the dataset, the traces told a different story:</p>
+<figure class="diagram"><svg viewBox="0 0 680 216" role="img" aria-label="Same customer, same request. The loose prompt skips the policy check, and the tightened one doesn’t."><defs><marker id="d2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="mk" d="M0 0L10 5L0 10z"/></marker></defs><text class="tm" x="10" y="24" style="text-anchor:start;font-weight:600">V1: loose prompt</text><rect class="bx" x="10" y="36" width="110" height="56" rx="9"/><text class="t" x="65" y="60.5">Customer</text><text class="t" x="65" y="77.5">asks refund</text><rect class="bx" x="150" y="36" width="120" height="56" rx="9"/><text class="t" x="210" y="69">lookup_order ✓</text><rect class="bxr" x="300" y="36" width="130" height="56" rx="9"/><text class="ta" x="365" y="69">issue_refund ✗</text><rect class="bx" x="460" y="36" width="150" height="56" rx="9"/><text class="t" x="535" y="69">“All done, refunded!”</text><path class="ar" d="M120 64 L150 64" marker-end="url(#d2)"/><path class="ar" d="M270 64 L300 64" marker-end="url(#d2)"/><path class="ar" d="M430 64 L460 64" marker-end="url(#d2)"/><text class="tm" x="10" y="134" style="text-anchor:start;font-weight:600">V2: tightened prompt</text><rect class="bx" x="10" y="146" width="110" height="56" rx="9"/><text class="t" x="65" y="170.5">Customer</text><text class="t" x="65" y="187.5">asks refund</text><rect class="bx" x="150" y="146" width="120" height="56" rx="9"/><text class="t" x="210" y="179">lookup_order ✓</text><rect class="bx" x="300" y="146" width="120" height="56" rx="9"/><text class="t" x="360" y="179">check_policy ✓</text><rect class="bx" x="450" y="146" width="200" height="56" rx="9"/><text class="t" x="550" y="179">decline + offer a human ✓</text><path class="ar" d="M120 174 L150 174" marker-end="url(#d2)"/><path class="ar" d="M270 174 L300 174" marker-end="url(#d2)"/><path class="ar" d="M420 174 L450 174" marker-end="url(#d2)"/></svg><figcaption>Same customer, same request. The loose prompt skips the policy check, and the tightened one doesn’t.</figcaption></figure><p>The agent is trying to be helpful, so it refunds quickly and sometimes skips the policy check entirely. Nothing in the prompt says it can’t.</p>
+<h3>When to tighten</h3>
+<p>These are the signals I look for in traces and scores that point toward tightening:</p>
+<ul>
+<li><strong>Skipped or invented steps.</strong> The agent doesn’t call a tool it should, or calls one you never intended.</li>
+<li><strong>The same failure repeats.</strong> If 14 of 60 traces fail in the same way, the prompt is leaving that decision open.</li>
+<li><strong>Inconsistent behavior.</strong> The same request takes different paths on different runs.</li>
+<li><strong>The cost of a mistake is high.</strong> Money, safety, legal exposure, or customer trust.</li>
+<li><strong>A code check fails at one specific step,</strong> which tells you exactly which instruction is missing.</li>
+</ul>
+<h3>Version 2: the tightened prompt</h3>
+<pre><code>You are a customer support agent for an online store.
+Tools: lookup_order, check_policy, issue_refund, escalate_to_human.
+
+Follow these steps for every refund request:
+1. Call lookup_order with the order number. If there is no order
+   number, ask the customer for it.
+2. Call check_policy with the order details.
+3. Only if check_policy returns "approved", call issue_refund.
+4. If check_policy returns "not approved", explain why in one or
+   two polite sentences and offer to connect the customer to a human.
+5. If the order total is over $500, or any tool returns an error,
+   call escalate_to_human.
+
+Never promise a refund before step 3 is complete.</code></pre>
+<p>What made this version better, and how to tighten well:</p>
+<ul>
+<li><strong>Name the steps and their order.</strong> Order is what a trajectory check tests.</li>
+<li><strong>Attach a condition to every risky action.</strong> “Only if…” beats “be careful.”</li>
+<li><strong>Say what to do when unsure.</strong> Give the agent an exit, such as escalating or asking a question.</li>
+<li><strong>Be specific about thresholds.</strong> “Over $500” is testable. “Large orders” isn’t.</li>
+</ul>
+<h3>What changed in the results</h3>
+<figure class="diagram"><svg viewBox="0 0 680 260" role="img" aria-label="Pass rates for three prompt versions (illustrative numbers, 60-example dataset)."><defs><marker id="d3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="mk" d="M0 0L10 5L0 10z"/></marker></defs><line class="ax" x1="40" y1="220" x2="660" y2="220"/><rect class="bar2" x="150" y="12" width="12" height="12" rx="2"/><text class="tm" x="170" y="23" style="text-anchor:start">V1 loose</text><rect class="bar" x="290" y="12" width="12" height="12" rx="2"/><text class="tm" x="310" y="23" style="text-anchor:start">V2 tightened</text><rect class="bar3" x="430" y="12" width="12" height="12" rx="2"/><text class="tm" x="450" y="23" style="text-anchor:start">V3 over-tight</text><rect class="bar2" x="70" y="120.8" width="44" height="99.2" rx="4"/><text class="tm" x="92" y="114.8">62%</text><rect class="bar" x="122" y="64.8" width="44" height="155.2" rx="4"/><text class="tm" x="144" y="58.8">97%</text><rect class="bar3" x="174" y="60" width="44" height="160" rx="4"/><text class="tm" x="196" y="54">100%</text><text class="tm" x="144" y="243">Verified before refund</text><rect class="bar2" x="270" y="117.6" width="44" height="102.4" rx="4"/><text class="tm" x="292" y="111.6">64%</text><rect class="bar" x="322" y="84" width="44" height="136" rx="4"/><text class="tm" x="344" y="78">85%</text><rect class="bar3" x="374" y="127.2" width="44" height="92.8" rx="4"/><text class="tm" x="396" y="121.2">58%</text><text class="tm" x="344" y="243">Resolution correct</text><rect class="bar2" x="470" y="76" width="44" height="144" rx="4"/><text class="tm" x="492" y="70">90%</text><rect class="bar" x="522" y="72.8" width="44" height="147.2" rx="4"/><text class="tm" x="544" y="66.8">92%</text><rect class="bar3" x="574" y="92" width="44" height="128" rx="4"/><text class="tm" x="596" y="86">80%</text><text class="tm" x="544" y="243">Polite tone (judge)</text></svg><figcaption>Pass rates for three prompt versions (illustrative numbers, 60-example dataset).</figcaption></figure><div class="tablewrap"><table>
+<tr><th>Metric</th><th>V1 loose</th><th>V2 tightened</th><th>V3 over-tight</th></tr>
+<tr><td>Verified before refund</td><td>62%</td><td>97%</td><td>100%</td></tr>
+<tr><td>Resolution correct</td><td>64%</td><td>85%</td><td>58%</td></tr>
+<tr><td>Wrongful refunds</td><td>18%</td><td>3%</td><td>0%</td></tr>
+<tr><td>Unnecessary escalations</td><td>5%</td><td>9%</td><td>41%</td></tr>
+<tr><td>Polite tone (judge)</td><td>90%</td><td>92%</td><td>80%</td></tr>
+</table></div>
+<p>These are illustrative numbers, but the pattern is typical. From V1 to V2:</p>
+<ul>
+<li><strong>“Verified before refund” jumps the most</strong> (62% to 97%), because the prompt now states exactly the rule that the check tests.</li>
+<li><strong>“Resolution correct” improves less</strong> (64% to 85%). Correct steps don’t guarantee a correct outcome. The remaining failures are other problems, such as misreading the customer’s message.</li>
+<li><strong>Wrongful refunds fall sharply</strong> (18% to 3%), which is the business result we actually care about.</li>
+<li><strong>Escalations rise a little</strong> (5% to 9%). That’s the first sign of a cost.</li>
+</ul>
+<p>With 60 examples, each one is worth about 1.7 points, so differences of a few points are noise. Run each experiment two or three times and look at the spread before you celebrate a small gain.</p>
+<h3>Version 3: when tightening goes too far</h3>
+<p>Seeing the improvement, it’s tempting to keep going:</p>
+<pre><code>You are a customer support agent. You handle money, so be
+extremely careful. Escalate to a human whenever anything is
+unclear, unusual, or involves a refund over $50. Never issue a
+refund if you have any doubt.</code></pre>
+<p>Look at the V3 column. “Verified before refund” hits 100% and wrongful refunds hit 0%. If those were the only two numbers on your dashboard, V3 would look like a clear win. But resolution correct dropped to 58%, tone got worse, and 41% of conversations are now being pushed to human agents. The agent became so cautious that it stopped doing its job.</p>
+<figure class="diagram"><svg viewBox="0 0 680 256" role="img" aria-label="As the prompt gets stricter, wrongful refunds fall, but unnecessary escalations climb (illustrative numbers)."><defs><marker id="d4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="mk" d="M0 0L10 5L0 10z"/></marker></defs><line class="ax" x1="50" y1="220" x2="650" y2="220"/><line x1="350" y1="50" x2="350" y2="220" stroke="var(--muted)" stroke-dasharray="5 5"/><text class="tm" x="350" y="44">sweet spot?</text><line class="ln1" x1="60" y1="14" x2="90" y2="14"/><text class="tm" x="96" y="18" style="text-anchor:start">Wrongful refunds</text><line class="ln2" x1="260" y1="14" x2="290" y2="14"/><text class="tm" x="296" y="18" style="text-anchor:start">Unnecessary escalations</text><polyline class="ln1" points="110,148 230,184 350,208 470,216 590,220"/><polyline class="ln2" points="110,200 230,196 350,184 470,132 590,56"/><circle class="dot1" cx="110" cy="148" r="4"/><circle class="dot2" cx="110" cy="200" r="4"/><text class="tm" x="110" y="139">18%</text><text class="tm" x="120" y="204" style="text-anchor:start">5%</text><circle class="dot1" cx="230" cy="184" r="4"/><circle class="dot2" cx="230" cy="196" r="4"/><text class="tm" x="230" y="175">9%</text><text class="tm" x="240" y="200" style="text-anchor:start">6%</text><circle class="dot1" cx="350" cy="208" r="4"/><circle class="dot2" cx="350" cy="184" r="4"/><text class="tm" x="350" y="199">3%</text><text class="tm" x="360" y="188" style="text-anchor:start">9%</text><circle class="dot1" cx="470" cy="216" r="4"/><circle class="dot2" cx="470" cy="132" r="4"/><text class="tm" x="470" y="207">1%</text><text class="tm" x="480" y="136" style="text-anchor:start">22%</text><circle class="dot1" cx="590" cy="220" r="4"/><circle class="dot2" cx="590" cy="56" r="4"/><text class="tm" x="590" y="211">0%</text><text class="tm" x="600" y="60" style="text-anchor:start">41%</text><text class="tm" x="110" y="242">V1 loose</text><text class="tm" x="230" y="242"></text><text class="tm" x="350" y="242">V2 tightened</text><text class="tm" x="470" y="242"></text><text class="tm" x="590" y="242">V3 over-tight</text></svg><figcaption>As the prompt gets stricter, wrongful refunds fall, but unnecessary escalations climb (illustrative numbers).</figcaption></figure><p>This is the most important lesson of the whole post: <strong>every metric that rewards strictness needs a partner metric that measures its cost.</strong> Wrongful refunds go with unnecessary escalations. “Never says anything false” goes with “still answers the question.” Without the partner, you’ll optimize your way into an agent that does nothing.</p>
+<h3>When to loosen</h3>
+<p>Loosening is the right move when traces show these patterns:</p>
+<ul>
+<li><strong>The agent refuses or escalates things it should handle.</strong> This is exactly what V3 did.</li>
+<li><strong>Rules conflict.</strong> One line says “always escalate,” another says “resolve quickly,” and the agent picks randomly.</li>
+<li><strong>Replies are stiff or repetitive,</strong> because the prompt dictates wording instead of behavior.</li>
+<li><strong>A rule is stale.</strong> The policy changed but the prompt didn’t.</li>
+</ul>
+<p>Loosening doesn’t mean going back to V1. It usually means replacing a blanket rule with a conditional one. Moving from V3 toward a healthy middle looks like this:</p>
+<pre><code>Before: Escalate whenever anything is unclear or unusual.
+After:  Escalate only if the order total is over $500, a tool
+        returns an error, or the customer asks for a human.
+        Otherwise, decide using check_policy.</code></pre>
+<p>The “after” version is still precise, but it describes <em>when</em> to escalate instead of telling the agent to doubt itself.</p>
+<h3>Keeping your evals honest while you change prompts</h3>
+<ul>
+<li><strong>Change one thing at a time.</strong> If you rewrite five lines and the score moves, you won’t know which line mattered.</li>
+<li><strong>Keep the dataset fixed within a comparison,</strong> so the scores are comparable.</li>
+<li><strong>Hold out some examples.</strong> If you paste dataset examples into the prompt, or tune against the same cases repeatedly, scores rise without real improvement. A held-out set you never tune on tells you the truth.</li>
+<li><strong>Re-run to measure variance.</strong> Model outputs aren’t deterministic, so one run is one sample.</li>
+<li><strong>Update the evaluators when the rules change.</strong> A check that encodes last quarter’s policy will punish a correct agent.</li>
+<li><strong>Look at traces, not just scores.</strong> A score tells you that something changed. A trace tells you why.</li>
+</ul>
+<h3>A simple decision loop</h3>
+<figure class="diagram"><svg viewBox="0 0 680 350" role="img" aria-label="A simple loop for deciding which way to change a prompt."><defs><marker id="d5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="mk" d="M0 0L10 5L0 10z"/></marker></defs><rect class="bxa" x="230" y="10" width="220" height="46" rx="9"/><text class="ta" x="340" y="38">Read the failing traces</text><rect class="bx" x="20" y="96" width="300" height="60" rx="9"/><text class="t" x="170" y="122.5">Agent skips or invents steps?</text><text class="t" x="170" y="139.5">→ tighten the prompt</text><rect class="bx" x="360" y="96" width="300" height="60" rx="9"/><text class="t" x="510" y="122.5">Agent refuses or escalates too much?</text><text class="t" x="510" y="139.5">→ loosen the prompt</text><rect class="bx" x="200" y="196" width="280" height="56" rx="9"/><text class="t" x="340" y="220.5">Change one thing,</text><text class="t" x="340" y="237.5">re-run the same dataset</text><rect class="bx" x="200" y="282" width="280" height="56" rx="9"/><text class="t" x="340" y="306.5">Check a held-out set and</text><text class="t" x="340" y="323.5">re-run to see the variance</text><path class="ar" d="M290 56 L170 96" marker-end="url(#d5)"/><path class="ar" d="M390 56 L510 96" marker-end="url(#d5)"/><path class="ar" d="M170 156 L290 196" marker-end="url(#d5)"/><path class="ar" d="M510 156 L390 196" marker-end="url(#d5)"/><path class="ar" d="M340 252 L340 282" marker-end="url(#d5)"/></svg><figcaption>A simple loop for deciding which way to change a prompt.</figcaption></figure><h3>Common mistakes</h3>
+<ul>
+<li><strong>Tightening everything.</strong> Add rules only where traces show a problem.</li>
+<li><strong>Celebrating a single metric.</strong> Always check the partner metric.</li>
+<li><strong>Using capital letters and “NEVER” as a substitute for a condition.</strong> Emphasis is vague. Conditions are testable.</li>
+<li><strong>Reading noise as signal.</strong> Small gains on small datasets may not be real.</li>
+<li><strong>Letting the prompt grow forever.</strong> Periodically rewrite it from scratch with what you’ve learned.</li>
+</ul>
+<blockquote>A prompt is tight enough when the failures you care about stop happening, and loose enough when nothing else breaks.</blockquote>
+<h3>Takeaway</h3>
+<p>Tighten when the agent improvises where it shouldn’t. Loosen when it refuses or hedges where it shouldn’t. Let your traces tell you which one is happening, change one thing at a time, and watch the cost metric as closely as the quality metric. That’s how prompt changes turn from guesswork into engineering.</p>`},
+'evaluate-support-agent-langsmith':{title:'Evaluating a Customer Support Agent with LangSmith, Step by Step',sub:'A hands-on workflow from the first trace to production monitoring.',date:'October 7, 2025',tags:['agents','evals','LangSmith'],body:`
+<h3>Motivation</h3>
+<p>Customer support is one of the most common jobs given to an AI agent, and one of the easiest to get wrong. A bad answer is not just a bug: it can be a wrong refund, an angry customer, or a policy violation. In this post I’ll walk through a complete, practical workflow for evaluating a support agent with <strong>LangSmith</strong>, from the first trace to monitoring in production.</p>
+<p>LangSmith is a tool for tracing, evaluating, and monitoring LLM applications. Its interface and SDK change quickly, so treat the snippets here as a sketch and check the current docs at docs.langchain.com for exact names.</p>
+<h3>The agent we’re evaluating</h3>
+<p>Our agent handles refund requests. It reads the customer’s message, looks up the order, checks the refund policy, and then either issues a refund, declines, or hands the conversation to a human.</p>
+<figure class="diagram"><svg viewBox="0 0 680 296" role="img" aria-label="The customer support agent used in this post: a model that picks from four tools."><defs><marker id="c1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="mk" d="M0 0L10 5L0 10z"/></marker></defs><rect class="bx" x="10" y="100" width="100" height="50" rx="9"/><text class="t" x="60" y="121.5">Customer</text><text class="t" x="60" y="138.5">message</text><rect class="bxa" x="150" y="100" width="120" height="50" rx="9"/><text class="ta" x="210" y="121.5">Support</text><text class="ta" x="210" y="138.5">agent</text><rect class="bx" x="540" y="100" width="130" height="50" rx="9"/><text class="t" x="605" y="121.5">Reply to</text><text class="t" x="605" y="138.5">customer</text><path class="ar" d="M110 125 L150 125" marker-end="url(#c1)"/><rect class="bx" x="330" y="14" width="150" height="44" rx="9"/><text class="t" x="405" y="41">lookup_order</text><path class="ar" d="M270 125 L330 36" marker-end="url(#c1)"/><path class="ar" d="M480 36 L540 125" marker-end="url(#c1)"/><rect class="bx" x="330" y="74" width="150" height="44" rx="9"/><text class="t" x="405" y="101">check_policy</text><path class="ar" d="M270 125 L330 96" marker-end="url(#c1)"/><path class="ar" d="M480 96 L540 125" marker-end="url(#c1)"/><rect class="bx" x="330" y="134" width="150" height="44" rx="9"/><text class="t" x="405" y="161">issue_refund</text><path class="ar" d="M270 125 L330 156" marker-end="url(#c1)"/><path class="ar" d="M480 156 L540 125" marker-end="url(#c1)"/><rect class="bx" x="330" y="194" width="150" height="44" rx="9"/><text class="t" x="405" y="221">escalate_to_human</text><path class="ar" d="M270 125 L330 216" marker-end="url(#c1)"/><path class="ar" d="M480 216 L540 125" marker-end="url(#c1)"/><rect class="bx" x="10" y="256" width="660" height="30" rx="8" stroke-dasharray="6 5"/><text class="tm" x="340" y="276">Every step is logged as a trace in LangSmith</text></svg><figcaption>The customer support agent used in this post: a model that picks from four tools.</figcaption></figure><p>The rule we care about: <em>never issue a refund unless the policy check has approved it.</em> That rule will drive our evaluators.</p>
+<h3>The workflow at a glance</h3>
+<figure class="diagram"><svg viewBox="0 0 680 214" role="img" aria-label="The workflow in LangSmith, from the first trace to monitoring production."><defs><marker id="c2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="mk" d="M0 0L10 5L0 10z"/></marker></defs><rect class="bxa" x="10" y="20" width="135" height="64" rx="9"/><text class="ta" x="77.5" y="48.5">1. Trace it</text><text class="ta" x="77.5" y="65.5">set env vars</text><rect class="bx" x="185" y="20" width="135" height="64" rx="9"/><text class="t" x="252.5" y="48.5">2. Read traces</text><text class="t" x="252.5" y="65.5">find failures</text><rect class="bx" x="360" y="20" width="135" height="64" rx="9"/><text class="t" x="427.5" y="48.5">3. Build dataset</text><text class="t" x="427.5" y="65.5">from real traces</text><rect class="bx" x="535" y="20" width="135" height="64" rx="9"/><text class="t" x="602.5" y="48.5">4. Write evaluators</text><text class="t" x="602.5" y="65.5">code + judge</text><rect class="bx" x="10" y="136" width="135" height="64" rx="9"/><text class="t" x="77.5" y="164.5">5. Run experiment</text><text class="t" x="77.5" y="181.5">client.evaluate</text><rect class="bx" x="185" y="136" width="135" height="64" rx="9"/><text class="t" x="252.5" y="164.5">6. Compare</text><text class="t" x="252.5" y="181.5">baseline vs change</text><rect class="bx" x="360" y="136" width="135" height="64" rx="9"/><text class="t" x="427.5" y="164.5">7. Monitor</text><text class="t" x="427.5" y="181.5">online evaluators</text><path class="ar" d="M145 52 L185 52" marker-end="url(#c2)"/><path class="ar" d="M320 52 L360 52" marker-end="url(#c2)"/><path class="ar" d="M495 52 L535 52" marker-end="url(#c2)"/><path class="ar" d="M145 168 L185 168" marker-end="url(#c2)"/><path class="ar" d="M320 168 L360 168" marker-end="url(#c2)"/><path class="ar" d="M602 84 L602 112 L77 112 L77 136" marker-end="url(#c2)"/></svg><figcaption>The workflow in LangSmith, from the first trace to monitoring production.</figcaption></figure><h3>Step 1: Turn on tracing</h3>
+<p>A trace records everything that happened during one run: each model call, each tool call, the inputs, the outputs, and the timing. Set up your environment, then install the SDK:</p>
+<pre><code>pip install -U langsmith agentevals
+
+export LANGSMITH_TRACING=true
+export LANGSMITH_API_KEY="your-langsmith-key"
+export OPENAI_API_KEY="your-model-provider-key"</code></pre>
+<p>If you build with LangChain or LangGraph, tracing starts automatically once those variables are set. For your own code, wrap the entry point:</p>
+<pre><code>from langsmith import traceable
+
+@traceable(name="support_agent")
+def support_agent(inputs: dict):
+    # your real agent goes here: model calls, tool calls, and so on
+    ...
+    return {
+        "reply": reply,
+        "tool_calls": tool_calls,          # e.g. ["lookup_order", "check_policy"]
+        "refund_issued": refund_issued,
+    }</code></pre>
+<p>Run the agent a few dozen times, ideally on real or realistic customer messages. Each run now appears in your tracing project in LangSmith.</p>
+<h3>Step 2: Read the traces</h3>
+<p>Before writing any evaluator, open the traces and read them. Each one is a tree of steps.</p>
+<figure class="diagram"><svg viewBox="0 0 680 290" role="img" aria-label="One trace is a tree of steps. Open it, read it in order, and find the first step that went wrong."><defs><marker id="c3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="mk" d="M0 0L10 5L0 10z"/></marker></defs><line class="ax" x1="25" y1="44" x2="25" y2="263"/><rect class="bx" x="10" y="14" width="370" height="30" rx="7"/><text class="t" x="22" y="34" style="text-anchor:start">support_agent  (one customer conversation)</text><rect class="bx" x="40" y="52" width="340" height="30" rx="7"/><text class="t" x="52" y="72" style="text-anchor:start">llm call: decide next action</text><rect class="bx" x="40" y="90" width="340" height="30" rx="7"/><text class="t" x="52" y="110" style="text-anchor:start">tool: lookup_order  ✓</text><rect class="bx" x="40" y="128" width="340" height="30" rx="7"/><text class="t" x="52" y="148" style="text-anchor:start">llm call: decide next action</text><rect class="bx" x="40" y="166" width="340" height="30" rx="7"/><text class="t" x="52" y="186" style="text-anchor:start">tool: check_policy  ✓</text><rect class="bxr" x="40" y="204" width="340" height="30" rx="7"/><text class="ta" x="52" y="224" style="text-anchor:start">tool: issue_refund  ✗</text><rect class="bx" x="40" y="242" width="340" height="30" rx="7"/><text class="t" x="52" y="262" style="text-anchor:start">llm call: write reply</text><text class="tm" x="410" y="223" style="text-anchor:start">◀ first failure: policy said “non-refundable”</text><text class="tm" x="410" y="185" style="text-anchor:start">◀ check_policy returned “not refundable”</text></svg><figcaption>One trace is a tree of steps. Open it, read it in order, and find the first step that went wrong.</figcaption></figure><p>For every bad conversation, write down the <strong>first step that went wrong</strong>. In LangSmith you can filter runs (for example by errors or by feedback you collect from users), open a trace, and send interesting runs to an <strong>annotation queue</strong> so you and your teammates can review and label them in one place. After reading about 50 traces, you’ll usually see that a few failure types account for most of the problems. Those become your evaluators.</p>
+<h3>Step 3: Build a dataset</h3>
+<p>A dataset is a set of examples, each with an input and the output you expect. The best ones come from real traces: LangSmith lets you add runs to a dataset straight from the UI. You can also create them in code:</p>
+<pre><code>from langsmith import Client
+
+client = Client()
+dataset = client.create_dataset("support-agent-evals")
+
+examples = [
+    ({"message": "Refund order 1042, it arrived broken."},
+     {"refund_issued": True}),
+    ({"message": "Refund order 2077, I just changed my mind."},
+     {"refund_issued": False}),      # outside the policy
+]
+for inputs, outputs in examples:
+    client.create_example(inputs=inputs, outputs=outputs, dataset_id=dataset.id)</code></pre>
+<p>Include easy cases, hard cases, and the exact failures you found in Step 2.</p>
+<h3>Step 4: Write evaluators</h3>
+<p>An evaluator is a function that scores one run. Start with plain code for the two most important checks, the outcome and the order of the steps:</p>
+<pre><code>def resolution_correct(outputs, reference_outputs):
+    return outputs["refund_issued"] == reference_outputs["refund_issued"]
+
+def verified_before_refund(outputs):
+    calls = outputs["tool_calls"]
+    if "issue_refund" not in calls:
+        return True
+    return ("check_policy" in calls
+            and calls.index("check_policy") &lt; calls.index("issue_refund"))</code></pre>
+<p>If your agent is built with LangChain or LangGraph, the open-source <code>agentevals</code> package gives you ready-made trajectory evaluators. A trajectory match compares the agent’s tool calls against a reference, in modes such as <code>strict</code>, <code>unordered</code>, <code>subset</code>, and <code>superset</code>. It also offers an LLM judge for trajectories.</p>
+<p>For something code can’t check, like tone, add a narrow LLM judge with one yes/no question:</p>
+<pre><code>JUDGE_PROMPT = """You are reviewing a customer-support reply.
+Is the reply polite and free of blame toward the customer?
+Answer only PASS or FAIL.
+
+Reply: {reply}"""
+
+def polite_tone(outputs):
+    verdict = call_judge_llm(JUDGE_PROMPT.format(reply=outputs["reply"]))
+    return verdict.strip() == "PASS"</code></pre>
+<p>Before you trust the judge, label 30 to 50 replies yourself and compare. Annotation queues are a good place to do this labeling. Read every disagreement and fix the prompt until it matches your judgment.</p>
+<h3>Step 5: Run an experiment</h3>
+<p>An experiment runs your agent on every example in the dataset and scores the results:</p>
+<pre><code>results = client.evaluate(
+    support_agent,
+    data="support-agent-evals",
+    evaluators=[resolution_correct, verified_before_refund, polite_tone],
+    experiment_prefix="baseline",
+)</code></pre>
+<p>LangSmith stores the outputs, the scores, and the full trace of every example, so you can click from a failing score straight to the trace that caused it.</p>
+<h3>Step 6: Change one thing and compare</h3>
+<p>Fix a problem, for example by tightening the prompt so the agent must call <code>check_policy</code> first. Then run the same experiment again with a new prefix such as <code>"policy-first"</code>. LangSmith shows experiments on the same dataset side by side.</p>
+<figure class="diagram"><svg viewBox="0 0 680 260" role="img" aria-label="Comparing two experiments, one pass rate per evaluator (example numbers). The tone check dipped slightly, which is worth a look."><defs><marker id="c4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="mk" d="M0 0L10 5L0 10z"/></marker></defs><line class="ax" x1="50" y1="220" x2="650" y2="220"/><rect class="bar2" x="170" y="12" width="12" height="12" rx="2"/><text class="tm" x="190" y="23" style="text-anchor:start">baseline</text><rect class="bar" x="320" y="12" width="12" height="12" rx="2"/><text class="tm" x="340" y="23" style="text-anchor:start">baseline + fix</text><rect class="bar2" x="100" y="117.6" width="52" height="102.4" rx="4"/><text class="tm" x="126" y="110.6">64%</text><rect class="bar" x="162" y="90.4" width="52" height="129.6" rx="4"/><text class="tm" x="188" y="83.4">81%</text><text class="tm" x="157" y="243">Resolution correct</text><rect class="bar2" x="280" y="108" width="52" height="112" rx="4"/><text class="tm" x="306" y="101">70%</text><rect class="bar" x="342" y="66.4" width="52" height="153.6" rx="4"/><text class="tm" x="368" y="59.4">96%</text><text class="tm" x="337" y="243">Verified before refund</text><rect class="bar2" x="460" y="76" width="52" height="144" rx="4"/><text class="tm" x="486" y="69">90%</text><rect class="bar" x="522" y="77.6" width="52" height="142.4" rx="4"/><text class="tm" x="548" y="70.6">89%</text><text class="tm" x="517" y="243">Polite tone (judge)</text></svg><figcaption>Comparing two experiments, one pass rate per evaluator (example numbers). The tone check dipped slightly, which is worth a look.</figcaption></figure><p>Look at each evaluator separately. Here the fix clearly helped the two code checks, but the tone score dipped slightly. That’s a trade-off you can only see because you kept the scores apart.</p>
+<h3>Step 7: Monitor production</h3>
+<p>Offline experiments only cover the cases you thought of. Real customers will find new ones. LangSmith supports <strong>online evaluators</strong>, which score live traces as they arrive. You can attach one to your tracing project, filter which runs it applies to, and set a sampling rate to control cost.</p>
+<figure class="diagram"><svg viewBox="0 0 680 214" role="img" aria-label="Offline evals guard each change. Online evals watch real traffic and feed new failures back into the dataset."><defs><marker id="c5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="mk" d="M0 0L10 5L0 10z"/></marker></defs><text class="tm" x="10" y="22" style="text-anchor:start;font-weight:600">Offline: before you ship</text><rect class="bxa" x="10" y="34" width="135" height="50" rx="9"/><text class="ta" x="77.5" y="55.5">Dataset</text><text class="ta" x="77.5" y="72.5">(examples)</text><rect class="bx" x="185" y="34" width="135" height="50" rx="9"/><text class="t" x="252.5" y="55.5">Agent</text><text class="t" x="252.5" y="72.5">(new version)</text><rect class="bx" x="360" y="34" width="135" height="50" rx="9"/><text class="t" x="427.5" y="55.5">Evaluators</text><text class="t" x="427.5" y="72.5">(code + judge)</text><rect class="bx" x="535" y="34" width="135" height="50" rx="9"/><text class="t" x="602.5" y="55.5">Compare</text><text class="t" x="602.5" y="72.5">experiments</text><path class="ar" d="M145 59 L185 59" marker-end="url(#c5)"/><path class="ar" d="M320 59 L360 59" marker-end="url(#c5)"/><path class="ar" d="M495 59 L535 59" marker-end="url(#c5)"/><text class="tm" x="10" y="134" style="text-anchor:start;font-weight:600">Online: after you ship</text><rect class="bx" x="10" y="146" width="135" height="50" rx="9"/><text class="t" x="77.5" y="167.5">Production</text><text class="t" x="77.5" y="184.5">traces</text><rect class="bx" x="185" y="146" width="135" height="50" rx="9"/><text class="t" x="252.5" y="167.5">Filter &</text><text class="t" x="252.5" y="184.5">sample</text><rect class="bx" x="360" y="146" width="135" height="50" rx="9"/><text class="t" x="427.5" y="167.5">Online</text><text class="t" x="427.5" y="184.5">evaluators</text><rect class="bx" x="535" y="146" width="135" height="50" rx="9"/><text class="t" x="602.5" y="167.5">Alerts &</text><text class="t" x="602.5" y="184.5">new examples</text><path class="ar" d="M145 171 L185 171" marker-end="url(#c5)"/><path class="ar" d="M320 171 L360 171" marker-end="url(#c5)"/><path class="ar" d="M495 171 L535 171" marker-end="url(#c5)"/><path class="ar" d="M602 146 L602 115 L77 115 L77 84" marker-end="url(#c5)"/><text class="tm" x="340" y="108">bad production traces become new dataset examples</text></svg><figcaption>Offline evals guard each change. Online evals watch real traffic and feed new failures back into the dataset.</figcaption></figure><p>When an online evaluator flags a bad trace, review it, and add it to your dataset. Over time the dataset grows to cover what actually happens, and every future change is tested against it.</p>
+<h3>Common mistakes</h3>
+<ul>
+<li><strong>Writing evaluators before reading traces.</strong> You end up testing things that don’t matter.</li>
+<li><strong>Only scoring the final reply.</strong> The reply can look polite while a wrong refund happened two steps earlier.</li>
+<li><strong>Using one overall score.</strong> Keep one score per evaluator.</li>
+<li><strong>Trusting an unvalidated judge.</strong> Compare it to your own labels first.</li>
+<li><strong>A dataset that never changes.</strong> Keep adding real failures.</li>
+</ul>
+<blockquote>The tool doesn’t do the thinking. It makes reading traces and re-running checks cheap enough that you actually do both.</blockquote>
+<h3>Takeaway</h3>
+<p>The loop is simple: trace, read, build a dataset, write small evaluators, run experiments, compare, and monitor. LangSmith handles the logging, storage, and comparison. Your job is to decide what “good” means for your support agent and to keep looking at real conversations.</p>`},
+'how-to-evaluate-ai-agents':{title:'How to Evaluate an AI Agent, Step by Step',sub:'What an agent is, where it breaks, and a six-step process for measuring it.',date:'August 19, 2025',tags:['agents','evals','LLMs'],body:`
+<h3>Motivation</h3>
+<p>Agents are easy to demo and hard to trust. An agent can search, call APIs, and make decisions on its own, and that same freedom means it can go wrong in many places. In this post I’ll explain what an agent is, then walk through a six-step process for evaluating one. The running example is a refund agent for an online store.</p>
+<h3>A quick look at the agent</h3>
+<p>An agent is a model that can take actions in a loop. It decides what to do, uses a tool, looks at the result, and keeps going until it believes the task is done.</p>
+<figure class="diagram"><svg viewBox="0 0 680 234" role="img" aria-label="Anatomy of an agent: a model that decides, tools that act, memory of what happened, and a loop."><defs><marker id="ba" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="mk" d="M0 0L10 5L0 10z"/></marker></defs><rect class="bx" x="150" y="14" width="380" height="204" rx="14" stroke-dasharray="6 5"/><text class="tm" x="340" y="38">The agent</text><rect class="bx" x="10" y="92" width="90" height="50" rx="9"/><text class="t" x="55" y="113.5">User</text><text class="t" x="55" y="130.5">request</text><rect class="bxa" x="180" y="56" width="150" height="50" rx="9"/><text class="ta" x="255" y="77.5">LLM</text><text class="ta" x="255" y="94.5">(decides)</text><rect class="bx" x="360" y="56" width="150" height="50" rx="9"/><text class="t" x="435" y="77.5">Tools</text><text class="t" x="435" y="94.5">(APIs, search, code)</text><rect class="bx" x="180" y="140" width="150" height="50" rx="9"/><text class="t" x="255" y="161.5">Memory</text><text class="t" x="255" y="178.5">(state so far)</text><rect class="bx" x="360" y="140" width="150" height="50" rx="9"/><text class="t" x="435" y="161.5">Loop</text><text class="t" x="435" y="178.5">(until done)</text><rect class="bx" x="580" y="92" width="90" height="50" rx="9"/><text class="t" x="625" y="122">Result</text><path class="ar" d="M100 117 L150 117" marker-end="url(#ba)"/><path class="ar" d="M530 117 L580 117" marker-end="url(#ba)"/><path class="ar" d="M330 81 L360 81" marker-end="url(#ba)"/><path class="ar" d="M255 106 L255 140" marker-end="url(#ba)"/><path class="ar" d="M435 106 L435 140" marker-end="url(#ba)"/></svg><figcaption>Anatomy of an agent: a model that decides, tools that act, memory of what happened, and a loop.</figcaption></figure><h3>Why evaluating an agent is different</h3>
+<p>With a normal LLM call, you check one answer. With an agent, you have to check a <strong>trace</strong>: the whole sequence of decisions and tool calls behind the answer. The final reply can look fine even when a wrong step happened along the way.</p>
+<figure class="diagram"><svg viewBox="0 0 680 200" role="img" aria-label="Failures hide in the middle of a trace. The final answer can look perfectly fine."><defs><marker id="bb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="mk" d="M0 0L10 5L0 10z"/></marker></defs><text class="tm" x="340" y="30">Read the trace from left to right</text><rect class="bx" x="10" y="60" width="100" height="56" rx="9"/><text class="t" x="60" y="93">Task</text><rect class="bx" x="140" y="60" width="120" height="56" rx="9"/><text class="t" x="200" y="93">lookup_order ✓</text><rect class="bx" x="290" y="60" width="120" height="56" rx="9"/><text class="t" x="350" y="93">check_policy ✓</text><rect class="bxr" x="440" y="60" width="120" height="56" rx="9"/><text class="ta" x="500" y="93">issue_refund ✗</text><rect class="bx" x="590" y="60" width="80" height="56" rx="9"/><text class="t" x="630" y="93">Answer</text><path class="ar" d="M110 88 L140 88" marker-end="url(#bb)"/><path class="ar" d="M260 88 L290 88" marker-end="url(#bb)"/><path class="ar" d="M410 88 L440 88" marker-end="url(#bb)"/><path class="ar" d="M560 88 L590 88" marker-end="url(#bb)"/><path class="ar" d="M500 116 L500 140" marker-end="url(#bb)"/><text class="tm" x="500" y="160">First failure:</text><text class="tm" x="500" y="177">refunded a non-refundable order</text><text class="tm" x="630" y="140">Looks confident</text><text class="tm" x="630" y="157">to the user</text></svg><figcaption>Failures hide in the middle of a trace. The final answer can look perfectly fine.</figcaption></figure><p>Here is the full process at a glance:</p>
+<figure class="diagram"><svg viewBox="0 0 680 230" role="img" aria-label="The six steps for evaluating an agent, in order."><defs><marker id="bc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="mk" d="M0 0L10 5L0 10z"/></marker></defs><rect class="bxa" x="10" y="20" width="200" height="64" rx="9"/><text class="ta" x="110" y="48.5">1. Define success</text><text class="ta" x="110" y="65.5">what does “done” mean?</text><rect class="bx" x="235" y="20" width="200" height="64" rx="9"/><text class="t" x="335" y="48.5">2. Log traces</text><text class="t" x="335" y="65.5">every step, every tool call</text><rect class="bx" x="460" y="20" width="200" height="64" rx="9"/><text class="t" x="560" y="48.5">3. Find first failure</text><text class="t" x="560" y="65.5">read 50 traces</text><rect class="bx" x="10" y="140" width="200" height="64" rx="9"/><text class="t" x="110" y="168.5">4. Build checks</text><text class="t" x="110" y="185.5">outcome, steps, guardrails</text><rect class="bx" x="235" y="140" width="200" height="64" rx="9"/><text class="t" x="335" y="168.5">5. Validate judges</text><text class="t" x="335" y="185.5">compare to your labels</text><rect class="bx" x="460" y="140" width="200" height="64" rx="9"/><text class="t" x="560" y="168.5">6. Run on every change</text><text class="t" x="560" y="185.5">catch regressions</text><path class="ar" d="M210 52 L235 52" marker-end="url(#bc)"/><path class="ar" d="M435 52 L460 52" marker-end="url(#bc)"/><path class="ar" d="M660 84 L660 112 L110 112 L110 136" marker-end="url(#bc)"/><path class="ar" d="M210 172 L235 172" marker-end="url(#bc)"/><path class="ar" d="M435 172 L460 172" marker-end="url(#bc)"/></svg><figcaption>The six steps for evaluating an agent, in order.</figcaption></figure><h3>Step 1: Define success</h3>
+<p>Write down what “done” means in a sentence you could test. For the refund agent: <em>“Refund only orders inside the 30-day window, never refund a non-refundable item, and always confirm the order first.”</em> If you can’t write this, you can’t evaluate the agent yet.</p>
+<h3>Step 2: Log traces</h3>
+<p>Record every run: the task, each tool call with its arguments, each result, and the final answer. Without traces you’re blind. Start with 50 to 100 runs, from real users if possible.</p>
+<h3>Step 3: Find the first failure</h3>
+<p>Read the failed traces and, for each one, mark the <strong>first step that went wrong</strong>. Later errors are usually just consequences. Then count them. You’ll often find that one or two failure types cause most of the problems.</p>
+<h3>Step 4: Build checks in three layers</h3>
+<figure class="diagram"><svg viewBox="0 0 680 230" role="img" aria-label="Three layers of checks. Start with the outcome, then look inside the trajectory, then add guardrails."><defs><marker id="bd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="mk" d="M0 0L10 5L0 10z"/></marker></defs><rect class="bxa" x="10" y="14" width="150" height="56" rx="9"/><text class="ta" x="85" y="47">1. Outcome</text><text class="t" x="185" y="38" style="text-anchor:start">Did the task end in the right state?</text><text class="tm" x="185" y="57" style="text-anchor:start">Method: code check on the final state</text><rect class="bxa" x="10" y="86" width="150" height="56" rx="9"/><text class="ta" x="85" y="119">2. Trajectory</text><text class="t" x="185" y="110" style="text-anchor:start">Right tools, right arguments, right order?</text><text class="tm" x="185" y="129" style="text-anchor:start">Method: code checks, plus an LLM judge where needed</text><rect class="bxa" x="10" y="158" width="150" height="56" rx="9"/><text class="ta" x="85" y="191">3. Guardrails</text><text class="t" x="185" y="182" style="text-anchor:start">Did it stay inside its limits and budget?</text><text class="tm" x="185" y="201" style="text-anchor:start">Method: code checks on hard rules</text></svg><figcaption>Three layers of checks. Start with the outcome, then look inside the trajectory, then add guardrails.</figcaption></figure><p>Use plain code wherever you can. Here are two simple checks for the refund agent:</p>
+<pre><code>def check_outcome(trace):
+    # did the run end in the right state?
+    return trace["final_state"]["refund_issued"] == trace["expected"]["refund_issued"]
+
+def check_trajectory(trace):
+    # must look up the order BEFORE issuing a refund
+    calls = [c["name"] for c in trace["tool_calls"]]
+    if "issue_refund" not in calls:
+        return True
+    return ("lookup_order" in calls
+            and calls.index("lookup_order") &lt; calls.index("issue_refund"))</code></pre>
+<p>Each check returns pass or fail. Keep them narrow, so that when one fails you know exactly what broke.</p>
+<h3>Step 5: Validate your judges</h3>
+<p>Some questions, like “was the explanation to the customer accurate?”, need an LLM judge. Treat the judge as a model that can be wrong. Label 30 to 50 traces yourself, run the judge on the same ones, and read every disagreement before you trust it.</p>
+<h3>Step 6: Run it on every change</h3>
+<p>Run the checks whenever you change a prompt, swap a model, or add a tool. Compare pass rates per check, not a single overall score, because one number hides trade-offs.</p>
+<figure class="diagram"><svg viewBox="0 0 680 260" role="img" aria-label="Pass rate per check before and after a prompt change (example numbers). The checks show what improved and what didn’t."><defs><marker id="be" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="mk" d="M0 0L10 5L0 10z"/></marker></defs><line class="ax" x1="50" y1="220" x2="650" y2="220"/><rect class="bar2" x="170" y="12" width="12" height="12" rx="2"/><text class="tm" x="190" y="23" style="text-anchor:start">Before the change</text><rect class="bar" x="340" y="12" width="12" height="12" rx="2"/><text class="tm" x="360" y="23" style="text-anchor:start">After the change</text><rect class="bar2" x="100" y="120.8" width="52" height="99.2" rx="4"/><text class="tm" x="126" y="113.8">62%</text><rect class="bar" x="162" y="95.2" width="52" height="124.8" rx="4"/><text class="tm" x="188" y="88.2">78%</text><text class="tm" x="157" y="243">Outcome</text><rect class="bar2" x="280" y="106.4" width="52" height="113.6" rx="4"/><text class="tm" x="306" y="99.4">71%</text><rect class="bar" x="342" y="76" width="52" height="144" rx="4"/><text class="tm" x="368" y="69">90%</text><text class="tm" x="337" y="243">Tool choice</text><rect class="bar2" x="460" y="79.2" width="52" height="140.8" rx="4"/><text class="tm" x="486" y="72.2">88%</text><rect class="bar" x="522" y="64.8" width="52" height="155.2" rx="4"/><text class="tm" x="548" y="57.8">97%</text><text class="tm" x="517" y="243">Guardrails</text></svg><figcaption>Pass rate per check before and after a prompt change (example numbers). The checks show what improved and what didn’t.</figcaption></figure><p>In this example, the change helped outcomes and tool choice, and guardrails stayed solid. If guardrails had dropped, you’d catch it before users did.</p>
+<h3>Common mistakes</h3>
+<ul>
+<li><strong>Grading only the final answer</strong> and missing the bad step behind it.</li>
+<li><strong>Averaging everything into one score,</strong> which hides what got worse.</li>
+<li><strong>Skipping the reading.</strong> Checks written without looking at traces test things that don’t matter.</li>
+<li><strong>Trusting an unvalidated judge.</strong></li>
+</ul>
+<blockquote>Evaluate the journey, not just the destination.</blockquote>
+<h3>Takeaway</h3>
+<p>An agent evaluation is a habit more than a tool: define success, read traces, find the first failure, write small checks, validate the judges, and rerun on every change. Do that, and you can improve an agent without guessing.</p>`},
+'ai-agents-and-evals':{title:'AI Agents 101: The Basics, and Why They Need Evals',sub:'What an agent actually is, why it fails in strange ways, and how to start measuring it.',date:'January 21, 2025',tags:['agents','LLMs','evals'],body:`
+<h3>Motivation</h3>
+<p>“Agents” is one of the most overloaded words in AI right now. Depending on who you ask, it means a chatbot, a workflow, or a fully autonomous system. This is the first post on this blog, so I want to start with the basics: what an agent is, why agents are harder to get right than a plain LLM call, and why that makes evals even more important.</p>
+<h3>What is an AI agent?</h3>
+<p>The simplest definition I use: <strong>an agent is an LLM that can take actions in a loop until a task is done.</strong> It has four parts:</p>
+<ul>
+<li><strong>A model</strong> that decides what to do next.</li>
+<li><strong>Tools</strong> it can call, such as search, a database, an API, or a code runner.</li>
+<li><strong>State or memory</strong>, meaning what it has seen and done so far.</li>
+<li><strong>A loop</strong> that runs until the model decides it is finished (or hits a limit).</li>
+</ul>
+<figure class="diagram"><svg viewBox="0 0 680 250" role="img" aria-label="The agent loop: the model picks an action, runs a tool, reads the result, and repeats until it can answer."><defs><marker id="ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="mk" d="M0 0L10 5L0 10z"/></marker></defs><rect class="bx" x="10" y="100" width="100" height="50" rx="9"/><text class="t" x="60" y="130">Task</text><rect class="bxa" x="150" y="100" width="130" height="50" rx="9"/><text class="ta" x="215" y="130">LLM decides</text><rect class="bx" x="330" y="100" width="130" height="50" rx="9"/><text class="t" x="395" y="130">Call a tool</text><rect class="bx" x="500" y="100" width="130" height="50" rx="9"/><text class="t" x="565" y="130">Read result</text><rect class="bx" x="150" y="190" width="130" height="45" rx="9"/><text class="t" x="215" y="217.5">Final answer</text><path class="ar" d="M110 125 L150 125" marker-end="url(#ah1)"/><path class="ar" d="M280 125 L330 125" marker-end="url(#ah1)"/><path class="ar" d="M460 125 L500 125" marker-end="url(#ah1)"/><path class="ar" d="M565 100 C565 20 215 20 215 100" marker-end="url(#ah1)"/><path class="ar" d="M215 150 L215 190" marker-end="url(#ah1)"/><text class="tm" x="390" y="62">repeat until done</text><text class="tm" x="262" y="176" style="text-anchor:start">done</text></svg><figcaption>The agent loop: the model picks an action, runs a tool, reads the result, and repeats until it can answer.</figcaption></figure><p>In code, the core idea is surprisingly small:</p>
+<pre><code>def run_agent(task, tools, max_steps=10):
+    messages = [{"role": "user", "content": task}]
+    for _ in range(max_steps):
+        reply = call_llm(messages, tools)
+        if reply.tool_call is None:
+            return reply.text            # done
+        result = tools[reply.tool_call.name](**reply.tool_call.args)
+        messages.append({"role": "tool", "content": str(result)})
+    return "gave up"</code></pre>
+<h3>Workflow or agent?</h3>
+<p>A <strong>workflow</strong> follows a path you wrote in advance: step one, then step two, then step three. An <strong>agent</strong> chooses its own path. Workflows are more predictable and cheaper, so I start there and only reach for an agent when the steps genuinely can’t be known up front.</p>
+<h3>Why agents are hard to get right</h3>
+<p>With a single LLM call, there is one output to check. An agent might make ten decisions in a row, and every one of them can go wrong:</p>
+<ul>
+<li><strong>Errors compound.</strong> If each step is 95% reliable, a 10-step task succeeds only about 60% of the time (0.95<sup>10</sup>).</li>
+<li><strong>Failures are silent.</strong> The agent can pick the wrong tool, pass a bad argument, and still produce a confident final answer.</li>
+<li><strong>Behavior varies.</strong> The same task can take a different path on every run.</li>
+<li><strong>Cost and latency add up.</strong> A loop that wanders burns tokens and time.</li>
+</ul>
+<figure class="diagram"><svg viewBox="0 0 680 250" role="img" aria-label="Small per-step errors compound: a 10-step task succeeds only about 60% of the time."><defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="mk" d="M0 0L10 5L0 10z"/></marker></defs><line class="ax" x1="50" y1="210" x2="650" y2="210"/><text class="tm" x="350" y="26">Chance that every step succeeds, at 95% reliability per step</text><rect class="bar" x="100" y="58" width="70" height="152" rx="4"/><text class="tm" x="135" y="51">95%</text><text class="tm" x="135" y="230">1 step</text><rect class="bar" x="210" y="72.4" width="70" height="137.6" rx="4"/><text class="tm" x="245" y="65.4">86%</text><text class="tm" x="245" y="230">3 steps</text><rect class="bar" x="320" y="86.8" width="70" height="123.2" rx="4"/><text class="tm" x="355" y="79.8">77%</text><text class="tm" x="355" y="230">5 steps</text><rect class="bar" x="430" y="114" width="70" height="96" rx="4"/><text class="tm" x="465" y="107">60%</text><text class="tm" x="465" y="230">10 steps</text><rect class="bar" x="540" y="152.4" width="70" height="57.6" rx="4"/><text class="tm" x="575" y="145.4">36%</text><text class="tm" x="575" y="230">20 steps</text></svg><figcaption>Small per-step errors compound: a 10-step task succeeds only about 60% of the time.</figcaption></figure><h3>Why you need evals</h3>
+<p>Without evals, you find out an agent is broken when a user tells you. With them, you can change a prompt, swap a model, or add a tool and know whether the agent got better or worse. For agents, there are several things worth measuring:</p>
+<ul>
+<li><strong>Outcome.</strong> Did it actually complete the task correctly?</li>
+<li><strong>Trajectory.</strong> Did it choose the right tools, with the right arguments, in a sensible order?</li>
+<li><strong>Safety.</strong> Did it stay inside its limits, for example never issuing a refund it wasn’t allowed to?</li>
+<li><strong>Efficiency.</strong> How many steps, tokens, and seconds did it take?</li>
+</ul>
+<h3>Where to start</h3>
+<p>Log every run as a trace: the task, each tool call and result, and the final answer. Then read 50 or so of them. For each failed run, find the <strong>first step where things went wrong</strong>. That step, and not the confusing final answer, is the bug.</p>
+<blockquote>When an agent fails, don’t ask “why was the answer wrong?” Ask “which step went wrong first?”</blockquote>
+<h3>Takeaway</h3>
+<p>Agents are LLMs with tools and a loop, and the loop is what makes them powerful and fragile at the same time. Treat evals as part of the build from day one, and start by reading traces. The next posts cover how to turn those traces into your first working eval.</p>`},
+'ai-evals-101':{title:'AI Evals 101: What They Are and Why Your AI Product Needs Them',sub:'A plain-English introduction to evaluating LLM applications.',date:'March 18, 2025',tags:['LLMs','evals'],body:`
+<h3>Motivation</h3>
+<p>Almost every AI demo works. You try five prompts, the answers look great, and you ship. Then real users show up with messy, unexpected inputs, and the product starts failing in ways you never saw. You fix one problem and quietly break two others.</p>
+<p>The root cause is usually the same: there is no reliable way to tell whether a change made the product better or worse. Checking a few outputs by eye (a “vibe check”) doesn’t scale past the first week. <strong>Evals are how you replace guessing with measurement.</strong></p>
+<h3>What is an eval?</h3>
+<p>An eval is a repeatable test that tells you whether your AI product behaves the way you want. Think of it as the equivalent of unit tests for software, with one important difference: the output is not deterministic, so the tests measure a rate (“it passes 92% of the time”), not a single yes or no.</p>
+<p>Evals are not the same as model benchmarks. A benchmark such as MMLU tells you how a general-purpose model performs on a public test. It says very little about whether <em>your</em> support bot handles <em>your</em> customers’ refund questions correctly. Product evals test your application, on your data, against your definition of “good.”</p>
+<h3>The three kinds of checks</h3>
+<ul>
+<li><strong>Code-based checks.</strong> Plain assertions: does the output parse as JSON, contain a required field, avoid a banned phrase? They are cheap, fast, and fully reliable. Use them whenever you can.</li>
+<li><strong>LLM-as-a-judge.</strong> A second model grades the output against a specific criterion. This handles subjective questions such as “did the answer stay on topic?” but must be validated before you trust it.</li>
+<li><strong>Human review.</strong> A person reads real outputs. It’s the slowest option, and it is also the source of truth that the other two are checked against.</li>
+</ul>
+<h3>Where to start</h3>
+<p>Most people start by picking a metric like “helpfulness” or “accuracy” and plugging it into a dashboard. That rarely works, because a vague score hides what is actually going wrong.</p>
+<p>Start with data instead. Read a sample of real conversations (traces) and write down every way the product fails. Those failures tell you what to measure. This step, called <strong>error analysis</strong>, is the most valuable and the most skipped part of the whole process.</p>
+<figure class="diagram"><svg viewBox="0 0 660 200" role="img" aria-label="The eval improvement loop: start from real data, and let observed failures decide what you measure."><defs><marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="mk" d="M0 0L10 5L0 10z"/></marker></defs><rect class="bxa" x="10" y="40" width="112" height="50" rx="9"/><text class="ta" x="66" y="70">Collect traces</text><rect class="bx" x="142" y="40" width="112" height="50" rx="9"/><text class="t" x="198" y="70">Error analysis</text><rect class="bx" x="274" y="40" width="112" height="50" rx="9"/><text class="t" x="330" y="70">Name failures</text><rect class="bx" x="406" y="40" width="112" height="50" rx="9"/><text class="t" x="462" y="70">Write checks</text><rect class="bx" x="538" y="40" width="112" height="50" rx="9"/><text class="t" x="594" y="70">Fix & re-run</text><path class="ar" d="M122 65 L142 65" marker-end="url(#ah3)"/><path class="ar" d="M254 65 L274 65" marker-end="url(#ah3)"/><path class="ar" d="M386 65 L406 65" marker-end="url(#ah3)"/><path class="ar" d="M518 65 L538 65" marker-end="url(#ah3)"/><path class="ar" d="M594 90 L594 150 L66 150 L66 94" marker-end="url(#ah3)"/><text class="tm" x="330" y="174">repeat whenever you change a prompt or a model</text></svg><figcaption>The eval improvement loop: start from real data, and let observed failures decide what you measure.</figcaption></figure><h3>Prefer pass/fail over scores</h3>
+<p>A 1–5 rating is tempting, but nobody agrees on what a 3 means versus a 4. A binary pass/fail forces you to write a clear criterion, is easy for different reviewers to agree on, and makes it obvious when something regressed.</p>
+<blockquote>Your pass rate is a product decision. It doesn’t need to be 100%, but it does need to be something you chose.</blockquote>
+<h3>Takeaway</h3>
+<p>You don’t need a big platform to begin. Collect real traces, read them, name the failures, and turn the most important ones into pass/fail checks. In the next post, I’ll walk through that process step by step.</p>`},
+'your-first-llm-eval':{title:'Your First LLM Eval: A Step-by-Step Walkthrough',sub:'From reading traces to a working pass/fail check, in about an hour.',date:'June 10, 2025',tags:['LLMs','evals','python'],body:`
+<h3>Motivation</h3>
+<p>The last post covered why evals matter. This one is the practical follow-up: how to build your first one, with no special tooling. The running example is a customer-support assistant for an online store.</p>
+<figure class="diagram"><svg viewBox="0 0 660 230" role="img" aria-label="The five steps of a first eval. The LLM judge is validated against your own labels before you trust it."><defs><marker id="ah4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="mk" d="M0 0L10 5L0 10z"/></marker></defs><rect class="bxa" x="10" y="30" width="112" height="50" rx="9"/><text class="ta" x="66" y="60">Collect traces</text><rect class="bx" x="142" y="30" width="112" height="50" rx="9"/><text class="t" x="198" y="60">Read & note</text><rect class="bx" x="274" y="30" width="112" height="50" rx="9"/><text class="t" x="330" y="60">Group & count</text><rect class="bx" x="406" y="30" width="112" height="50" rx="9"/><text class="t" x="462" y="60">Code check</text><rect class="bx" x="538" y="30" width="112" height="50" rx="9"/><text class="t" x="594" y="60">LLM judge</text><path class="ar" d="M122 55 L142 55" marker-end="url(#ah4)"/><path class="ar" d="M254 55 L274 55" marker-end="url(#ah4)"/><path class="ar" d="M386 55 L406 55" marker-end="url(#ah4)"/><path class="ar" d="M518 55 L538 55" marker-end="url(#ah4)"/><path class="ar" d="M594 80 L594 125" marker-end="url(#ah4)"/><rect class="bx" x="519" y="125" width="130" height="50" rx="9"/><text class="t" x="584" y="146.5">Compare to</text><text class="t" x="584" y="163.5">your labels</text><text class="tm" x="584" y="196">Disagree often?</text><text class="tm" x="584" y="213">Rewrite the prompt</text></svg><figcaption>The five steps of a first eval. The LLM judge is validated against your own labels before you trust it.</figcaption></figure><h3>Step 1: Collect real traces</h3>
+<p>A trace is one full interaction: the user’s message, any retrieved context or tool calls, and the model’s reply. Pull 50 to 100 from real usage. If you have no users yet, write realistic inputs yourself or ask a few colleagues to try to break the product.</p>
+<h3>Step 2: Read them and take notes</h3>
+<p>Read each trace and write one short note about anything that looks wrong. Don’t categorize yet, and don’t try to be exhaustive. Notes look like this:</p>
+<pre><code>trace 12: promised a refund it has no power to give
+trace 17: ignored the order number the user pasted
+trace 23: answered in a rude tone after a complaint
+trace 31: promised a refund again</code></pre>
+<p>A good stopping point is when new traces stop teaching you anything new.</p>
+<h3>Step 3: Group the notes into failure types</h3>
+<p>Now count. In this example, “promises refunds it can’t give” shows up in 14 of 60 traces, and the rude tone in 3. That tells you which failure to tackle first. You’re no longer guessing what matters.</p>
+<h3>Step 4: Write one check</h3>
+<p>Take the most common failure and write the simplest check that catches it. If it can be done with code, do it with code:</p>
+<pre><code>BANNED = ["we will refund", "i've refunded", "guaranteed refund"]
+
+def no_refund_promise(response: str) -> bool:
+    text = response.lower()
+    return not any(phrase in text for phrase in BANNED)
+
+results = [no_refund_promise(t["response"]) for t in traces]
+print(f"pass rate: {sum(results) / len(results):.0%}")</code></pre>
+<h3>Step 5: Use an LLM judge for what code can’t catch</h3>
+<p>Some failures, like a rude tone, can’t be matched with string rules. Write a narrow judge prompt with a single yes/no question:</p>
+<pre><code>You are reviewing a customer-support reply.
+Question: Is the reply dismissive or rude toward the customer?
+Answer only "PASS" (not rude) or "FAIL" (rude).</code></pre>
+<p>Then <strong>validate the judge.</strong> Label 30 to 50 replies yourself, run the judge on the same ones, and compare. Read every disagreement. If the judge and you disagree often, rewrite the prompt before trusting it.</p>
+<h3>Common mistakes</h3>
+<ul>
+<li><strong>Starting with generic metrics</strong> like “helpfulness” instead of failures you actually saw.</li>
+<li><strong>Trusting an unvalidated judge.</strong> An LLM grader is just another model that can be wrong.</li>
+<li><strong>Building a huge suite at once.</strong> Three checks that you trust beat thirty that you don’t.</li>
+<li><strong>Never looking at the data again.</strong> Re-read fresh traces regularly. New failures keep appearing.</li>
+</ul>
+<h3>Takeaway</h3>
+<p>The workflow is: read traces, name the failures, count them, and write the smallest check that catches the biggest one. Run it every time you change a prompt or a model. That loop is what turns an AI demo into a product you can improve with confidence.</p>`}
+};
+function route(){
+  const s=decodeURIComponent(location.hash.slice(1)),a=ARTICLES[s];
+  const home=document.getElementById('top'),post=document.getElementById('post');
+  if(a){
+    document.title=a.title+' – '+AUTHOR+'’s Blog';
+    post.innerHTML='<a class="back" href="#blog">← Back to blog</a><h1>'+a.title+'</h1><p class="sub">'+a.sub+'</p><div class="meta"><div><b>Author</b>'+AUTHOR+'</div><div><b>Published</b>'+a.date+'</div><div><b>Tags</b><span class="tags">'+a.tags.map(t=>'<span>'+t+'</span>').join('')+'</span></div></div>'+a.body;
+    home.hidden=true;post.hidden=false;window.scrollTo(0,0);
+  }else{
+    document.title=AUTHOR+'’s Blog';
+    post.hidden=true;home.hidden=false;
+    const el=s&&document.getElementById(s);if(el)el.scrollIntoView();
+  }
+}
+addEventListener('hashchange',route);route();
+document.getElementById('theme').addEventListener('click',()=>{
+  const r=document.documentElement;
+  const dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+  r.dataset.theme=dark?'light':'dark';
+});
+</script>
+</body>
+</html>
