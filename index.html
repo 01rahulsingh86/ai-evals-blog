@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Rahull Singh’s Blog</title>
+<title>AI Evals Blog</title>
 <style>
 :root{--bg:#fff;--fg:#1f2328;--muted:#6a737d;--line:#e4e7eb;--accent:#2563eb;--banner:#eef4ff;--card:#f7f8fa;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -62,7 +62,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:24px}
 </style>
 </head>
 <body>
-<div class="banner sans"><strong>New:</strong> My course on building with AI starts Jan 30. <a href="#learn">Learn more →</a></div>
+<div class="banner sans"><strong>New:</strong> I teach ai-evals, a hands-on course for engineers and product managers. <a href="#learn">Learn more →</a></div>
 <nav class="sans"><div class="in">
   <a class="brand" href="#top">Rahull Singh</a>
   <a class="link" href="#blog">Blog</a>
@@ -73,28 +73,28 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:24px}
 </div></nav>
 
 <main id="top">
-  <h1>Rahull Singh’s Blog</h1>
-  <p class="tag">Notes on AI evals, LLMs, and building reliable AI products.</p>
+  <h1>AI Evals Blog</h1>
+  <p class="tag">Notes on AI evals, frontier model evaluation, and building reliable AI products.</p>
 
   <section class="intro">
     <div class="avatar" aria-hidden="true">RS</div>
     <div>
-      <p>I’m a software engineer with 10+ years of experience. I’ve worked at Company A and Company B, building data products used by millions of people. I also maintain a few popular <a href="#projects">open-source</a> tools.</p>
-      <p>Right now I’m focused on helping teams ship reliable AI features: debugging, measuring, and improving their systems. That’s the focus of my teaching and writing.</p>
+      <p>I’m an engineering leader with 18+ years of experience. I’ve led teams at ByteDance, Indeed, Visa, and other companies. I also share my projects and experiments on <a href="https://github.com/01rahulsingh86" target="_blank" rel="noopener">GitHub</a>.</p>
+      <p>Today I focus on helping teams ship reliable AI features: reading traces, building evals, and measuring whether their systems actually work. I also do frontier model evaluations. This blog is where I write about AI evals and LLM agents, and it’s the focus of my teaching.</p>
     </div>
   </section>
 
   <h2 id="learn">🎓 Learn With Me</h2>
   <div class="card">
-    <p style="margin:0 0 12px">I teach <strong><a href="#">ai-evals</a></strong>, a hands-on course for engineers and product managers. Check the page for upcoming cohorts.</p>
-    <a class="btn" href="#">See upcoming cohorts</a>
+    <p style="margin:0 0 12px">I teach <strong><a href="https://www.ai-evals-blog.com/" target="_blank" rel="noopener">ai-evals</a></strong>, a hands-on course for engineers and product managers. Check the page for upcoming cohorts. For individual guidance in your company, reach out to me on LinkedIn.</p>
+    <a class="btn" href="https://www.linkedin.com/in/rahuls01/" target="_blank" rel="noopener">Reach out on LinkedIn</a>
   </div>
 
   <h2 id="blog">📮 Blog</h2>
   <p>I share what I learn while building things. Below is a selection of my long-form writing.</p>
   <div class="tools sans">
     <input type="search" id="q" placeholder="Search posts…" aria-label="Search posts">
-    <a class="btn" href="#">Subscribe to my newsletter</a>
+    <a class="btn" href="https://www.linkedin.com/in/rahuls01/" target="_blank" rel="noopener">Follow me on LinkedIn</a>
   </div>
   <div class="tablewrap"><table id="posts"></table></div>
   <div id="empty" class="sans">No matching items</div>
@@ -1013,11 +1013,11 @@ function route(){
   const s=decodeURIComponent(location.hash.slice(1)),a=ARTICLES[s];
   const home=document.getElementById('top'),post=document.getElementById('post');
   if(a){
-    document.title=a.title+' – '+AUTHOR+'’s Blog';
+    document.title=a.title+' – AI Evals Blog';
     post.innerHTML='<a class="back" href="#blog">← Back to blog</a><h1>'+a.title+'</h1><p class="sub">'+a.sub+'</p><div class="meta"><div><b>Author</b>'+AUTHOR+'</div><div><b>Published</b>'+a.date+'</div><div><b>Tags</b><span class="tags">'+a.tags.map(t=>'<span>'+t+'</span>').join('')+'</span></div></div>'+a.body;
     home.hidden=true;post.hidden=false;window.scrollTo(0,0);
   }else{
-    document.title=AUTHOR+'’s Blog';
+    document.title='AI Evals Blog';
     post.hidden=true;home.hidden=false;
     const el=s&&document.getElementById(s);if(el)el.scrollIntoView();
   }
